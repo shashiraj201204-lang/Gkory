@@ -853,7 +853,6 @@ def _short_log_line(raw_msg: str, color=Colors.WHITE):
         return ("\033[1;38;5;83m", "DONE", m_part, "\033[1;38;5;120m")
     if s.startswith("[TEAM]"):
         body = s.replace("[TEAM]", "").strip()
-        # e.g. In team (3/4) | joined: 19423067733 -> (3/4) +..67733
         if "|" in body and ":" in body:
             cnt_p = body.split("|")[0].replace("In team", "").strip()
             u_p = body.split(":")[-1].strip()[-6:]
@@ -862,9 +861,13 @@ def _short_log_line(raw_msg: str, color=Colors.WHITE):
     if s.startswith("[SQUAD] Full team"):
         return ("\033[1;38;5;83m", "SQUAD", "4/4 READY", "\033[1;38;5;120m")
     if s.startswith("[SQUAD]"):
-        return ("\033[1;38;5;214m", "SQUAD", s.replace("[SQUAD]", "").strip()[:24], "\033[38;5;223m")
+        raw_sq = s.replace("[SQUAD]", "").strip()
+        if "accepted invite" in raw_sq:
+            parts = raw_sq.split()
+            u_id = parts[0] if parts else ""
+            return ("\033[1;38;5;83m", "SQUAD", f"{u_id} accepted inv", "\033[38;5;157m")
+        return ("\033[1;38;5;214m", "SQUAD", raw_sq[:24], "\033[38;5;223m")
     if s.startswith("[ONLINE]"):
-        # [ONLINE] 19423067733 connected (Lv.2 · IND)
         parts = s.replace("[ONLINE]", "").strip().split()
         uid_s = parts[0][-7:] if parts else ""
         lv_s = ""
@@ -894,6 +897,7 @@ def _short_log_line(raw_msg: str, color=Colors.WHITE):
         return ("\033[1;38;5;83m", "OK", s[:24], "\033[38;5;157m")
     return ("\033[1;38;5;51m", "LOG", s[:24], "\033[38;5;254m")
 
+_SEEN_LOG_LINES = set()
 _LAST_LOG_FP = ""
 _LAST_LOG_TS = 0.0
 
@@ -906,15 +910,22 @@ def _pb(tag, t, color=Colors.WHITE):
             return
         now = time.time()
         fp = f"{tag}:{t}"
-        if fp == _LAST_LOG_FP and (now - _LAST_LOG_TS) < 1.2:
+        if fp == _LAST_LOG_FP and (now - _LAST_LOG_TS) < 2.5:
             return
         _LAST_LOG_FP = fp
         _LAST_LOG_TS = now
 
         hhmm = datetime.now().strftime("%H:%M")
         acc_c, lbl, msg_short, txt_c = _short_log_line(t, color)
-        # Compact single-line format (~38 visible chars) so it never wraps in narrow log panes
-        line = f"\033[38;5;244m{hhmm}\033[0m \033[38;5;239m│\033[0m {acc_c}XM\033[0m \033[38;5;245m·\033[0m {acc_c}[{lbl}]\033[0m {txt_c}{msg_short}\033[0m"
+        dedup_key = f"{lbl}:{msg_short}"
+        if dedup_key in _SEEN_LOG_LINES:
+            return
+        _SEEN_LOG_LINES.add(dedup_key)
+        if len(_SEEN_LOG_LINES) > 250:
+            _SEEN_LOG_LINES.clear()
+
+        # Exact clean single-line format matching screenshot 115294.jpg (append-only, no overwrite/rewrite)
+        line = f"\033[38;5;244m{hhmm}\033[0m  {acc_c}XM\033[0m \033[38;5;245m·\033[0m {acc_c}[{lbl}]\033[0m {txt_c}{msg_short}\033[0m"
         print(line, flush=True)
     except Exception:
         pass
@@ -5216,7 +5227,6 @@ async def _live_dashboard_loop(region: str, total_bots: int, clan_id: str):
         return f"{bc}╠{'═' * (W + 2)}╣{rst}"
 
     _print_xirus_cyber_banner(clan_id, total_bots)
-    print(f"\n{c_cyan}▸ XIRUS MODZ LOGSTREAM{rst}\n", flush=True)
 
     try:
         while True:
@@ -5227,10 +5237,10 @@ async def _live_dashboard_loop(region: str, total_bots: int, clan_id: str):
             )
             snap = (online, groups, started, completed, GLORY_COUNT, acc_states)
             now = time.time()
+            # Only print box when state actually changes (no periodic rewrite/spam)
             should_print = (
                 last_snapshot is None
-                or (snap != last_snapshot and (now - last_print_at) >= 7.0)
-                or (now - last_print_at) >= 20.0
+                or (snap != last_snapshot and (now - last_print_at) >= 4.0)
             )
             if should_print:
                 last_snapshot = snap
