@@ -574,19 +574,13 @@ _LAST_GEN_LOG = ""
 
 def _render_gen_box(region: str, done: int, total: int, status: str, uid_list: list) -> None:
     global _LAST_GEN_LOG
-    bar_len = 16
+    bar_len = 8
     filled = int(bar_len * done / total) if total > 0 else 0
     bar = "▰" * filled + "▱" * (bar_len - filled)
     pct = int(100 * done / total) if total > 0 else 0
-    t_str = datetime.now().strftime("%H:%M:%S")
-    uid_tail = f" → ID: {uid_list[-1]}" if uid_list else ""
-    line = (
-        f"\033[38;5;244m{t_str}\033[0m \033[38;5;239m│\033[0m "
-        f"\033[1;38;5;51m◆ [XIRUS MODZ]\033[0m "
-        f"\033[1;38;5;177m⚙ [ACCOUNT_GEN · IND]\033[0m "
-        f"\033[38;5;83m[{bar}]\033[0m \033[1;97m{pct:3d}%\033[0m ({done}/{total}) "
-        f"\033[38;5;254m{status}\033[1;38;5;83m{uid_tail}\033[0m"
-    )
+    hhmm = datetime.now().strftime("%H:%M")
+    st_s = status[:14]
+    line = f"\033[38;5;244m{hhmm}\033[0m \033[38;5;239m│\033[0m \033[1;38;5;51mXM\033[0m \033[1;38;5;177m[GEN]\033[0m \033[38;5;83m{bar}\033[0m {pct:2d}% \033[38;5;254m{st_s}\033[0m"
     if line != _LAST_GEN_LOG:
         _LAST_GEN_LOG = line
         print(line, flush=True)
@@ -840,54 +834,71 @@ def _is_clean_log(msg: str) -> bool:
             return False
     return True
 
-def _format_cinematic_event(raw_msg: str):
+def _short_log_line(raw_msg: str, color=Colors.WHITE):
     s = str(raw_msg or "").strip()
     if s.startswith("[MATCH FOUND]"):
         body = s.replace("[MATCH FOUND]", "").strip()
         if "connecting UDP" in body:
-            uid_part = body.split("(")[0].strip()
-            return ("\033[1;38;5;203m", "◆", "◎", "[MATCHMAKING]", f"MATCH FOUND → PLAYER ID: {uid_part} (IND)", "\033[38;5;255m")
+            uid_p = body.split("(")[0].strip()[-8:]
+            return ("\033[1;38;5;203m", "MATCH", f"ID ..{uid_p} -> UDP", "\033[38;5;255m")
         if "->" in body and "Match #" in body:
             gw = body.split("->")[1].split("|")[0].strip()
-            m_info = body.split("|")[1].split("·")[0].strip()
-            return ("\033[1;38;5;51m", "◆", "⚡", "[CONNECTING] ", f"LINK ESTABLISHED → GATEWAY: {gw} ({m_info})", "\033[38;5;159m")
+            m_no = body.split("Match #")[1].split()[0] if "Match #" in body else "1"
+            return ("\033[1;38;5;51m", "LINK", f"M#{m_no} -> {gw}", "\033[38;5;159m")
     if s.startswith("[MATCH #") and "UDP Handshake" in s:
         gw = s.split("->")[-1].strip()
-        return ("\033[1;38;5;203m", "◆", "◈", "[UDP_SYNC]   ", f"GATEWAY {gw} → HANDSHAKE SUCCESSFUL", "\033[38;5;255m")
+        return ("\033[1;38;5;203m", "UDP", f"OK -> {gw}", "\033[38;5;255m")
     if s.startswith("[MATCH #") and ("Complete |" in s or "Finished naturally" in s or "END cmd=" in s):
-        return ("\033[1;38;5;83m", "◆", "★", "[MISSION_END]", s.split("]", 1)[-1].strip(), "\033[1;38;5;120m")
+        m_part = s.split("]", 1)[-1].strip()[:24]
+        return ("\033[1;38;5;83m", "DONE", m_part, "\033[1;38;5;120m")
     if s.startswith("[TEAM]"):
         body = s.replace("[TEAM]", "").strip()
-        return ("\033[1;38;5;214m", "◆", "❖", "[TEAM_SYNC]  ", body.upper(), "\033[38;5;223m")
+        # e.g. In team (3/4) | joined: 19423067733 -> (3/4) +..67733
+        if "|" in body and ":" in body:
+            cnt_p = body.split("|")[0].replace("In team", "").strip()
+            u_p = body.split(":")[-1].strip()[-6:]
+            return ("\033[1;38;5;214m", "TEAM", f"{cnt_p} +..{u_p}", "\033[38;5;223m")
+        return ("\033[1;38;5;214m", "TEAM", body[:24], "\033[38;5;223m")
     if s.startswith("[SQUAD] Full team"):
-        return ("\033[1;38;5;83m", "◆", "✓", "[SQUAD_READY]", "FULL SQUAD ASSEMBLED (4/4) → SYNC COMPLETE!", "\033[1;38;5;120m")
+        return ("\033[1;38;5;83m", "SQUAD", "4/4 READY", "\033[1;38;5;120m")
     if s.startswith("[SQUAD]"):
-        body = s.replace("[SQUAD]", "").strip()
-        return ("\033[1;38;5;214m", "◆", "◈", "[SQUAD_CTRL] ", body, "\033[38;5;223m")
+        return ("\033[1;38;5;214m", "SQUAD", s.replace("[SQUAD]", "").strip()[:24], "\033[38;5;223m")
     if s.startswith("[ONLINE]"):
-        body = s.replace("[ONLINE]", "").strip()
-        return ("\033[1;38;5;83m", "◆", "●", "[ONLINE]     ", f"UNIT {body}", "\033[38;5;157m")
+        # [ONLINE] 19423067733 connected (Lv.2 · IND)
+        parts = s.replace("[ONLINE]", "").strip().split()
+        uid_s = parts[0][-7:] if parts else ""
+        lv_s = ""
+        for p in parts:
+            if p.startswith("(Lv."):
+                lv_s = p.strip("()")
+        return ("\033[1;38;5;83m", "LIVE", f"..{uid_s} {lv_s} IND".strip(), "\033[38;5;157m")
     if s.startswith("[SEARCH]"):
-        return ("\033[1;38;5;177m", "◆", "⌖", "[SEARCH]     ", "BR RANKED MATCHMAKING INITIALIZED [4/4 SQUAD] ... SEARCHING...", "\033[38;5;219m")
+        return ("\033[1;38;5;177m", "FIND", "BR IND 4/4 SEARCHING", "\033[38;5;219m")
     if s.startswith("[OK]"):
-        body = s.replace("[OK]", "").strip()
-        return ("\033[1;38;5;83m", "◆", "✓", "[AUTH_OK]    ", body, "\033[38;5;157m")
+        body = s.replace("[OK]", "").strip()[:24]
+        return ("\033[1;38;5;83m", "OK", body, "\033[38;5;157m")
     if s.startswith("[CLAN]"):
-        body = s.replace("[CLAN]", "").strip()
-        return ("\033[1;38;5;51m", "◆", "⚑", "[GUILD_SYNC] ", body, "\033[38;5;159m")
+        return ("\033[1;38;5;51m", "GUILD", s.replace("[CLAN]", "").strip()[:22], "\033[38;5;159m")
     if s.startswith("GLORY +"):
-        return ("\033[1;38;5;83m", "◆", "♛", "[GLORY_GAIN] ", s, "\033[1;38;5;120m")
+        return ("\033[1;38;5;83m", "GLORY", s[:24], "\033[1;38;5;120m")
     if s.startswith("[RECONNECT]") or s.startswith("[LOGIN]"):
-        return ("\033[1;38;5;214m", "◆", "↻", "[RE_SYNC]    ", s.split("]", 1)[-1].strip(), "\033[38;5;223m")
+        return ("\033[1;38;5;214m", "SYNC", s.split("]", 1)[-1].strip()[:22], "\033[38;5;223m")
     if s.startswith("[BANNED]") or s.startswith("[BOOT]") or s.startswith("[GEN]"):
-        return ("\033[1;38;5;203m", "◆", "✖", "[ALERT]      ", s.split("]", 1)[-1].strip(), "\033[38;5;210m")
-    return None
+        return ("\033[1;38;5;203m", "ALERT", s.split("]", 1)[-1].strip()[:22], "\033[38;5;210m")
 
-_LAST_LOG_FINGERPRINT = ""
-_LAST_LOG_TIME = 0.0
+    if color == Colors.FAIL:
+        return ("\033[1;38;5;203m", "ERR", s[:24], "\033[38;5;210m")
+    if color == Colors.WARNING:
+        return ("\033[1;38;5;214m", "WARN", s[:24], "\033[38;5;223m")
+    if color == Colors.GREEN:
+        return ("\033[1;38;5;83m", "OK", s[:24], "\033[38;5;157m")
+    return ("\033[1;38;5;51m", "LOG", s[:24], "\033[38;5;254m")
+
+_LAST_LOG_FP = ""
+_LAST_LOG_TS = 0.0
 
 def _pb(tag, t, color=Colors.WHITE):
-    global _LAST_LOG_FINGERPRINT, _LAST_LOG_TIME
+    global _LAST_LOG_FP, _LAST_LOG_TS
     try:
         if not isinstance(bot_state, _StubState):
             return
@@ -895,28 +906,15 @@ def _pb(tag, t, color=Colors.WHITE):
             return
         now = time.time()
         fp = f"{tag}:{t}"
-        if fp == _LAST_LOG_FINGERPRINT and (now - _LAST_LOG_TIME) < 1.2:
+        if fp == _LAST_LOG_FP and (now - _LAST_LOG_TS) < 1.2:
             return
-        _LAST_LOG_FINGERPRINT = fp
-        _LAST_LOG_TIME = now
+        _LAST_LOG_FP = fp
+        _LAST_LOG_TS = now
 
-        t_str = datetime.now().strftime("%H:%M:%S")
-        parsed = _format_cinematic_event(t)
-        if parsed:
-            accent, node, glyph, cat, text, txt_col = parsed
-        else:
-            if color == Colors.FAIL:
-                accent, node, glyph, cat, txt_col = ("\033[1;38;5;203m", "◆", "✖", "[SYS_ERROR]  ", "\033[38;5;210m")
-            elif color == Colors.WARNING:
-                accent, node, glyph, cat, txt_col = ("\033[1;38;5;214m", "◆", "▲", "[SYS_WARN]   ", "\033[38;5;223m")
-            elif color == Colors.GREEN:
-                accent, node, glyph, cat, txt_col = ("\033[1;38;5;83m", "◆", "✓", "[SYS_READY]  ", "\033[38;5;157m")
-            else:
-                accent, node, glyph, cat, txt_col = ("\033[1;38;5;51m", "◆", "◈", "[TELEMETRY]  ", "\033[38;5;254m")
-            text = str(t).strip()
-
-        badge = f"{accent}[XIRUS MODZ]\033[0m"
-        line = f"\033[38;5;244m{t_str}\033[0m \033[38;5;239m│\033[0m {accent}{node}\033[0m {badge} {accent}{glyph} {cat}\033[0m {txt_col}{text}\033[0m"
+        hhmm = datetime.now().strftime("%H:%M")
+        acc_c, lbl, msg_short, txt_c = _short_log_line(t, color)
+        # Compact single-line format (~38 visible chars) so it never wraps in narrow log panes
+        line = f"\033[38;5;244m{hhmm}\033[0m \033[38;5;239m│\033[0m {acc_c}XM\033[0m \033[38;5;245m·\033[0m {acc_c}[{lbl}]\033[0m {txt_c}{msg_short}\033[0m"
         print(line, flush=True)
     except Exception:
         pass
@@ -5167,60 +5165,46 @@ def load_accounts():
     return accounts
 
 def _print_xirus_cyber_banner(guild_id: str = "", total_bots: int = 0):
-    W = 62
+    W = 38
     c_cyan = "\033[1;38;5;51m"
     c_mag = "\033[1;38;5;177m"
     c_grn = "\033[1;38;5;83m"
+    c_ylw = "\033[1;38;5;214m"
     c_dim = "\033[38;5;244m"
     c_txt = "\033[38;5;254m"
     rst = "\033[0m"
 
-    def _box_line(vis: str, styled: str):
-        pad = max(0, W - len(vis))
+    def _wline(vis: str, styled: str):
+        v = vis[:W]
+        pad = max(0, W - len(v))
         return f"{c_cyan}║{rst} {styled}{' ' * pad} {c_cyan}║{rst}"
 
-    art = [
-        ("██╗  ██╗██╗██████╗ ██╗   ██╗███████╗  ███╗   ███╗ ██████╗ ██████╗ ███████╗", f"{c_cyan}██╗  ██╗██╗██████╗ ██╗   ██╗███████╗  {c_mag}███╗   ███╗ ██████╗ ██████╗ ███████╗{rst}"),
-        ("╚██╗██╔╝██║██╔══██╗██║   ██║██╔════╝  ████╗ ████║██╔═══██╗██╔══██╗╚══███╔╝", f"{c_cyan}╚██╗██╔╝██║██╔══██╗██║   ██║██╔════╝  {c_mag}████╗ ████║██╔═══██╗██╔══██╗╚══███╔╝{rst}"),
-        (" ╚███╔╝ ██║██████╔╝██║   ██║███████╗  ██╔████╔██║██║   ██║██║  ██║  ███╔╝ ", f"{c_cyan} ╚███╔╝ ██║██████╔╝██║   ██║███████╗  {c_mag}██╔████╔██║██║   ██║██║  ██║  ███╔╝ {rst}"),
-        (" ██╔██╗ ██║██╔══██╗██║   ██║╚════██║  ██║╚██╔╝██║██║   ██║██║  ██║ ███╔╝  ", f"{c_cyan} ██╔██╗ ██║██╔══██╗██║   ██║╚════██║  {c_mag}██║╚██╔╝██║██║   ██║██║  ██║ ███╔╝  {rst}"),
-        ("██╔╝ ██╗██║██║  ██║╚██████╔╝███████║  ██║ ╚═╝ ██║╚██████╔╝██████╔╝███████╗", f"{c_cyan}██╔╝ ██╗██║██║  ██║╚██████╔╝███████║  {c_mag}██║ ╚═╝ ██║╚██████╔╝██████╔╝███████╗{rst}"),
-        ("╚═╝  ╚═╝╚═╝╚═╝  ╚═╝ ╚═════╝ ╚══════╝  ╚═╝     ╚═╝ ╚═════╝ ╚═════╝ ╚══════╝", f"{c_cyan}╚═╝  ╚═╝╚═╝╚═╝  ╚═╝ ╚═════╝ ╚══════╝  {c_mag}╚═╝     ╚═╝ ╚═════╝ ╚═════╝ ╚══════╝{rst}"),
+    # Compact 3-line block banner that fits inside W=38 without clipping
+    mini_art = [
+        ("██╗  ██╗██╗██████╗ ██╗   ██╗███████╗", f"{c_cyan}██╗  ██╗██╗██████╗ ██╗   ██╗███████╗{rst}"),
+        ("╚██╗██╔╝██║██╔══██╗██║   ██║╚════██║", f"{c_mag}╚██╗██╔╝██║██╔══██╗██║   ██║╚════██║{rst}"),
+        ("██╔╝ ██╗██║██║  ██║╚██████╔╝███████║", f"{c_cyan}██╔╝ ██╗██║██║  ██║╚██████╔╝███████║{rst}"),
     ]
 
-    print(f"\n{c_cyan}╔{'═' * (W + 2)}╗{rst}")
-    for vis_l, col_l in art:
-        # Center 74-char art inside W=62 or use wide W=76
-        pass
+    g_txt = (guild_id if guild_id else "OFF")[:8]
+    b_txt = f"{total_bots}B" if total_bots > 0 else "IND"
 
-    W = 76
-    def _wline(vis: str, styled: str):
-        pad = max(0, W - len(vis))
-        return f"{c_cyan}║{rst} {styled}{' ' * pad} {c_cyan}║{rst}"
-
-    out = [f"\n{c_cyan}╔{'═' * (W + 2)}╗{rst}"]
-    for vis_l, col_l in art:
+    out = [
+        f"\n{c_cyan}╔{'═' * (W + 2)}╗{rst}",
+        _wline("  XIRUS MODZ · IND ENGINE v4.0", f"  {c_cyan}XIRUS MODZ {c_mag}· {c_grn}IND ENGINE v4.0{rst}"),
+    ]
+    for vis_l, col_l in mini_art:
         out.append(_wline(f" {vis_l}", f" {col_l}"))
     out.append(f"{c_cyan}╠{'═' * (W + 2)}╣{rst}")
-    sub_v = "      SYSTEMS MONITOR // BR RANKED MATCHMAKING v4.0 // REGION: IND"
-    sub_c = f"      {c_txt}SYSTEMS MONITOR {c_dim}// {c_cyan}BR RANKED MATCHMAKING v4.0 {c_dim}// {c_grn}REGION: IND{rst}"
-    out.append(_wline(sub_v, sub_c))
-    g_txt = guild_id if guild_id else "SKIPPED"
-    b_txt = f"{total_bots} UNITS" if total_bots > 0 else "STANDBY"
-    net_v = f"  [NETWORK: ONLINE]  [PROTOCOL: UDP/BR-SYNC]  [GUILD: {g_txt}]  [SQUAD: {b_txt}]"
-    net_c = (
-        f"  {c_dim}[NETWORK: {c_grn}ONLINE{c_dim}]  "
-        f"[PROTOCOL: {c_cyan}UDP/BR-SYNC{c_dim}]  "
-        f"[GUILD: \033[1;38;5;214m{g_txt}{c_dim}]  "
-        f"[SQUAD: {c_mag}{b_txt}{c_dim}]{rst}"
-    )
-    out.append(_wline(net_v, net_c))
+    info_v = f" IND · G:{g_txt} · {b_txt} · UDP-SYNC"
+    info_c = f" {c_grn}IND {c_dim}· {c_ylw}G:{g_txt} {c_dim}· {c_mag}{b_txt} {c_dim}· {c_cyan}UDP-SYNC{rst}"
+    out.append(_wline(info_v, info_c))
     out.append(f"{c_cyan}╚{'═' * (W + 2)}╝{rst}")
     print("\n".join(out), flush=True)
 
 
 async def _live_dashboard_loop(region: str, total_bots: int, clan_id: str):
-    W = 76
+    W = 38
     c_cyan = "\033[1;38;5;51m"
     c_mag = "\033[1;38;5;177m"
     c_grn = "\033[1;38;5;83m"
@@ -5242,121 +5226,98 @@ async def _live_dashboard_loop(region: str, total_bots: int, clan_id: str):
     def _sep(bc: str):
         return f"{bc}╠{'═' * (W + 2)}╣{rst}"
 
-    # Initial header banner + logstream section opener (append-only, never clears/overwrites)
     _print_xirus_cyber_banner(clan_id, total_bots)
-    print(f"\n{c_cyan}◢◤ CINEMATIC LOGSTREAM // LIVE TELEMETRY FEED (APPEND-ONLY) ◥◣{rst}\n", flush=True)
+    print(f"\n{c_cyan}▸ XIRUS MODZ LOGSTREAM (APPEND-ONLY){rst}\n", flush=True)
 
     try:
         while True:
             online, groups, started, completed = bot_state.get_dashboard_stats()
             acc_states = tuple(
                 (uid, int(info.get("level") or 1), str(info.get("status") or "OFFLINE"))
-                for uid, info in sorted(bot_state.accounts.items())[:12]
+                for uid, info in sorted(bot_state.accounts.items())[:8]
             )
             snap = (online, groups, started, completed, GLORY_COUNT, acc_states)
             now = time.time()
             should_print = (
                 last_snapshot is None
-                or (snap != last_snapshot and (now - last_print_at) >= 6.0)
-                or (now - last_print_at) >= 18.0
+                or (snap != last_snapshot and (now - last_print_at) >= 7.0)
+                or (now - last_print_at) >= 20.0
             )
             if should_print:
                 last_snapshot = snap
                 last_print_at = now
                 bc = border_cycle[tick % len(border_cycle)]
-                elapsed = int(now - getattr(bot_state, "started_at", now))
-                hh, rem = divmod(elapsed, 3600)
-                mm, ss = divmod(rem, 60)
-                uptime_str = f"{hh:02d}:{mm:02d}:{ss:02d}"
                 cap_txt = str(MAX_TOTAL_MATCHES) if MAX_TOTAL_MATCHES > 0 else "∞"
 
                 lines = [
                     f"\n{bc}╔{'═' * (W + 2)}╗{rst}",
                     _row(
                         bc,
-                        f"  ◢ TEAM ROSTER & SQUAD MONITOR ◣   [REGION: IND]   [UPTIME: {uptime_str}]",
-                        f"  {c_cyan}◢ TEAM ROSTER & SQUAD MONITOR ◣   {c_dim}[REGION: {c_grn}IND{c_dim}]   [UPTIME: {c_txt}{uptime_str}{c_dim}]{rst}",
+                        f"  SQUAD MONITOR · IND · ON:{online}/{total_bots}",
+                        f"  {c_cyan}SQUAD MONITOR {c_dim}· {c_grn}IND {c_dim}· {c_txt}ON:{c_grn}{online}/{total_bots}{rst}",
                     ),
-                    _sep(bc),
                     _row(
                         bc,
-                        f"  ONLINE: {online}/{total_bots}   GROUPS: {groups}   STARTED: {started}/{cap_txt}   DONE: {completed}   GLORY: {GLORY_COUNT}",
-                        f"  {c_dim}ONLINE: {c_grn}{online}/{total_bots}   {c_dim}GROUPS: {c_cyan}{groups}   {c_dim}STARTED: {c_ylw}{started}/{cap_txt}   {c_dim}DONE: {c_mag}{completed}   {c_dim}GLORY: {c_grn}{GLORY_COUNT}{rst}",
+                        f"  GRP:{groups}  RUN:{started}/{cap_txt}  END:{completed}  GL:{GLORY_COUNT}",
+                        f"  {c_dim}GRP:{c_cyan}{groups}  {c_dim}RUN:{c_ylw}{started}/{cap_txt}  {c_dim}END:{c_mag}{completed}  {c_dim}GL:{c_grn}{GLORY_COUNT}{rst}",
                     ),
                     _sep(bc),
                 ]
 
-                items = list(bot_state.accounts.items())[:12]
-                if not items:
-                    lines.append(_row(bc, "  [STANDBY] Initializing squad slots...", f"  {c_ylw}[STANDBY] Initializing squad slots...{rst}"))
-                else:
-                    for idx_b, (buid, info) in enumerate(items, 1):
-                        slot_num = ((idx_b - 1) % TEAM_SIZE) + 1
-                        lv = int(info.get("level") or 1)
-                        st = str(info.get("status") or "OFFLINE").upper()
-                        if "IN_MATCH" in st:
-                            st_label, sc, icon = "IN MATCH", c_grn, "⚡"
-                        elif "SEARCH" in st:
-                            st_label, sc, icon = "SEARCHING", c_mag, "⌖"
-                        elif "IN_TEAM" in st:
-                            st_label, sc, icon = "READY", c_grn, "✓"
-                        elif "JOINING" in st:
-                            st_label, sc, icon = "SYNCING", c_cyan, "◈"
-                        elif "ONLINE" in st:
-                            st_label, sc, icon = "ONLINE", c_cyan, "●"
-                        elif "OFFLINE" in st or "ERROR" in st or "BAN" in st:
-                            st_label, sc, icon = st[:10], c_red, "✖"
-                        else:
-                            st_label, sc, icon = st[:10], c_ylw, "◌"
+                items = list(bot_state.accounts.items())[:8]
+                for idx_b, (buid, info) in enumerate(items, 1):
+                    lv = int(info.get("level") or 1)
+                    st = str(info.get("status") or "OFFLINE").upper()
+                    if "IN_MATCH" in st:
+                        st_s, sc = "MATCH", c_grn
+                    elif "SEARCH" in st:
+                        st_s, sc = "FIND", c_mag
+                    elif "IN_TEAM" in st:
+                        st_s, sc = "READY", c_grn
+                    elif "JOINING" in st:
+                        st_s, sc = "SYNC", c_cyan
+                    elif "ONLINE" in st:
+                        st_s, sc = "LIVE", c_cyan
+                    elif "OFFLINE" in st or "ERROR" in st or "BAN" in st:
+                        st_s, sc = st[:6], c_red
+                    else:
+                        st_s, sc = st[:6], c_ylw
 
-                        b_id = str(buid)
-                        left_v = f"  [SLOT {slot_num}/{TEAM_SIZE}] ID: {b_id:<12} · IND · LV.{lv:<2}"
-                        right_v = f"{st_label:<10} {icon}"
-                        mid_gap = max(2, W - len(left_v) - len(right_v) - 1)
-                        vis_full = f"{left_v}{' ' * mid_gap}{right_v}"
-                        col_full = (
-                            f"  {c_cyan}[SLOT {slot_num}/{TEAM_SIZE}]{rst} "
-                            f"{c_dim}ID: {c_txt}{b_id:<12} {c_dim}· {c_grn}IND {c_dim}· {c_ylw}LV.{lv:<2}"
-                            f"{' ' * mid_gap}{sc}{st_label:<10} {icon}{rst}"
-                        )
-                        lines.append(_row(bc, vis_full, col_full))
+                    short_id = f"..{str(buid)[-7:]}"
+                    vis_r = f"  #{idx_b} {short_id:<9} L{lv:<2}  {st_s:<6}"
+                    col_r = f"  {c_dim}#{idx_b} {c_txt}{short_id:<9} {c_ylw}L{lv:<2}  {sc}{st_s:<6}{rst}"
+                    lines.append(_row(bc, vis_r, col_r))
 
-                # Squad status bar
                 active_squads = [
                     (gid, ts) for gid, ts in sorted(_team_states.items())
                     if not (gid == "default" and len(_team_states) > 1)
                 ]
                 lines.append(_sep(bc))
                 if active_squads:
-                    gid, ts = active_squads[0]
+                    _, ts = active_squads[0]
                     mn = len(ts.get("members", set()))
-                    pn = len(ts.get("peers", {}))
                     searching = bool(ts.get("searching"))
                     in_match_n = sum(
                         1 for puid in ts.get("peers", {}).keys()
                         if "IN_MATCH" in str((bot_state.accounts.get(puid) or {}).get("status", "")).upper()
                     )
-                    bar_fill = int(12 * min(mn, TEAM_SIZE) / TEAM_SIZE)
-                    pbar = "▰" * bar_fill + "▱" * (12 - bar_fill)
                     if in_match_n > 0:
-                        sq_txt, sq_col = f"ACTIVE COMBAT ({in_match_n}/{TEAM_BOTS} IN MATCH)", c_grn
+                        sq_s, sq_c = f"IN MATCH ({in_match_n}/{TEAM_BOTS})", c_grn
                     elif searching:
-                        sq_txt, sq_col = "BR RANKED MATCHMAKING SEARCHING...", c_mag
+                        sq_s, sq_c = "SEARCHING BR RANKED", c_mag
                     elif mn >= TEAM_SIZE:
-                        sq_txt, sq_col = f"FULL TEAM READY ({mn}/{TEAM_SIZE}) - SYNC COMPLETE", c_grn
+                        sq_s, sq_c = f"SQUAD READY ({mn}/{TEAM_SIZE})", c_grn
                     else:
-                        sq_txt, sq_col = f"ASSEMBLING SQUAD ({mn}/{TEAM_SIZE} · {pn} ONLINE)", c_ylw
-                    sq_v = f"  [ SQUAD STATUS ] {sq_txt}  [{pbar}]"
-                    sq_c = f"  {c_grn}[ SQUAD STATUS ] {sq_col}{sq_txt}  {c_grn}[{pbar}]{rst}"
-                    lines.append(_row(bc, sq_v, sq_c))
+                        sq_s, sq_c = f"TEAM SYNC ({mn}/{TEAM_SIZE})", c_ylw
+                    lines.append(_row(bc, f"  STATUS: {sq_s}", f"  {c_dim}STATUS: {sq_c}{sq_s}{rst}"))
                 else:
-                    lines.append(_row(bc, "  [ SQUAD STATUS ] STANDBY · AWAITING UNITS", f"  {c_cyan}[ SQUAD STATUS ] {c_txt}STANDBY · AWAITING UNITS{rst}"))
+                    lines.append(_row(bc, "  STATUS: STANDBY", f"  {c_dim}STATUS: {c_cyan}STANDBY{rst}"))
 
                 lines.append(f"{bc}╚{'═' * (W + 2)}╝{rst}\n")
                 sys.stdout.write("\n".join(lines) + "\n")
                 sys.stdout.flush()
                 tick += 1
-            await asyncio.sleep(2.5)
+            await asyncio.sleep(3.0)
     except asyncio.CancelledError:
         raise
 
@@ -5369,7 +5330,7 @@ async def main():
     async def _ask(prompt: str) -> str:
         return (await loop.run_in_executor(None, input, prompt)).strip()
 
-    W = 76
+    W = 38
     c_cyan = "\033[1;38;5;51m"
     c_mag = "\033[1;38;5;177m"
     c_grn = "\033[1;38;5;83m"
@@ -5387,27 +5348,25 @@ async def main():
     _print_xirus_cyber_banner("", 0)
 
     print(f"\n{c_cyan}╔{'═' * (W + 2)}╗{rst}")
-    print(_srow("  ◢ STEP 01 // GUILD (CLAN) SYNCHRONIZATION", f"  {c_cyan}◢ STEP 01 {c_dim}// {c_txt}GUILD (CLAN) SYNCHRONIZATION{rst}"))
-    print(f"{c_cyan}╠{'═' * (W + 2)}╣{rst}")
-    print(_srow("  Enter target Guild ID to auto-join all units (or enter 0 to skip)", f"  {c_dim}Enter target Guild ID to auto-join all units (or enter {c_ylw}0{c_dim} to skip){rst}"))
+    print(_srow("  1. GUILD ID (0 = SKIP)", f"  {c_cyan}1. {c_txt}GUILD ID {c_dim}({c_ylw}0 = SKIP{c_dim}){rst}"))
     print(f"{c_cyan}╚{'═' * (W + 2)}╝{rst}")
 
-    _clan = await _ask(f"{c_cyan}  ◆ [XIRUS MODZ] › Guild ID [0]: {rst}")
+    _clan = await _ask(f"{c_cyan}  XM › Guild ID [0]: {rst}")
     if _clan.isdigit() and _clan != "0":
         CLAN_ID, AUTO_JOIN_CLAN = _clan, True
-        print(f"{c_grn}  ✓ GUILD TARGET LOCKED: {_clan}{rst}\n")
+        print(f"{c_grn}  ✓ Guild: {_clan}{rst}\n")
     else:
         CLAN_ID, AUTO_JOIN_CLAN = "", False
-        print(f"{c_ylw}  ◈ GUILD SYNC: SKIPPED{rst}\n")
+        print(f"{c_ylw}  ◈ Guild: Skipped{rst}\n")
 
     print(f"{c_mag}╔{'═' * (W + 2)}╗{rst}")
-    print(f"{c_mag}║{rst}   {c_mag}◢ STEP 02 {c_dim}// {c_txt}GUEST ACCOUNT DEPLOYMENT MODE{' ' * (W - 44)} {c_mag}║{rst}")
+    print(f"{c_mag}║{rst}  {c_mag}2. GUEST MODE{c_txt}                          {c_mag}║{rst}")
     print(f"{c_mag}╠{'═' * (W + 2)}╣{rst}")
-    print(f"{c_mag}║{rst}   {c_cyan}[1]{rst} {c_txt}Create 4 New Guest IDs (Auto-Generate & Save){' ' * (W - 51)} {c_mag}║{rst}")
-    print(f"{c_mag}║{rst}   {c_grn}[2]{rst} {c_txt}Continue With Old Guest IDs (Load From Storage){' ' * (W - 53)} {c_mag}║{rst}")
+    print(f"{c_mag}║{rst}  {c_cyan}[1]{c_txt} Create 4 new guest IDs         {c_mag}║{rst}")
+    print(f"{c_mag}║{rst}  {c_grn}[2]{c_txt} Continue with old guest IDs    {c_mag}║{rst}")
     print(f"{c_mag}╚{'═' * (W + 2)}╝{rst}")
 
-    _mode_raw = await _ask(f"{c_mag}  ◆ [XIRUS MODZ] › Select Option (1/2) [2]: {rst}")
+    _mode_raw = await _ask(f"{c_mag}  XM › Choice (1/2) [2]: {rst}")
     if _mode_raw == "1":
         _gen_count = 4
     else:
@@ -5425,14 +5384,14 @@ async def main():
         except Exception as _ge:
             print_error(f"[GEN] Failed: {_ge}")
         if _gen < _gen_count:
-            print_error(f"[GEN] Only {_gen}/{_gen_count} accounts created. Stopping.")
+            print_error(f"[GEN] Only {_gen}/{_gen_count} created.")
             return
         _all = load_accounts()
         _accs = _all[-_gen:] if len(_all) >= _gen else _all
     else:
         _accs = load_accounts()
         if not _accs:
-            print_error("[BOOT] No old guest IDs found in accounts.txt or accounts.json!")
+            print_error("[BOOT] No old guest IDs found.")
             return
 
     await asyncio.sleep(0.3)
@@ -5477,17 +5436,17 @@ async def main():
         except Exception:
             pass
         if all_completed:
-            W = 76
+            W = 38
             def _crow(vis: str, col: str):
                 v = vis[:W]
                 pad = max(0, W - len(v))
                 return f"{c_grn}║{rst} {col}{' ' * pad} {c_grn}║{rst}"
             print(f"\n{c_grn}╔{'═' * (W + 2)}╗{rst}")
-            print(_crow("  ◢ XIRUS MODZ // ALL MISSIONS COMPLETE! ◣", f"  {c_cyan}◢ XIRUS MODZ {c_dim}// {c_grn}ALL MISSIONS COMPLETE! ◣{rst}"))
+            print(_crow("  XIRUS MODZ · ALL DONE!", f"  {c_cyan}XIRUS MODZ {c_grn}· ALL DONE!{rst}"))
             print(f"{c_grn}╠{'═' * (W + 2)}╣{rst}")
-            print(_crow(f"  MATCHES STARTED  : {bot_state.matches_started}", f"  {c_dim}MATCHES STARTED  : {c_ylw}{bot_state.matches_started}{rst}"))
-            print(_crow(f"  MATCHES COMPLETE : {bot_state.matches_completed}", f"  {c_dim}MATCHES COMPLETE : {c_mag}{bot_state.matches_completed}{rst}"))
-            print(_crow(f"  TOTAL GLORY      : {GLORY_COUNT}", f"  {c_dim}TOTAL GLORY      : {c_grn}{GLORY_COUNT}{rst}"))
+            print(_crow(f"  STARTED : {bot_state.matches_started}", f"  {c_dim}STARTED : {c_ylw}{bot_state.matches_started}{rst}"))
+            print(_crow(f"  DONE    : {bot_state.matches_completed}", f"  {c_dim}DONE    : {c_mag}{bot_state.matches_completed}{rst}"))
+            print(_crow(f"  GLORY   : {GLORY_COUNT}", f"  {c_dim}GLORY   : {c_grn}{GLORY_COUNT}{rst}"))
             print(f"{c_grn}╚{'═' * (W + 2)}╝{rst}", flush=True)
         else:
             print_warning("Shutting down...")
