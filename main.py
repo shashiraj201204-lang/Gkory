@@ -156,7 +156,7 @@ async def start_web_dashboard(*a, **k):
     return None
 HEX_KEY = bytes([_x ^ 83 for _x in [97, 54, 54, 103, 103, 107, 98, 106, 54, 106, 49, 103, 102, 106, 107, 107, 103, 102, 98, 103, 98, 99, 101, 100, 49, 97, 107, 98, 101, 97, 98, 107, 100, 103, 55, 99, 55, 102, 55, 100, 50, 53, 106, 55, 107, 53, 100, 54, 99, 99, 48, 98, 54, 102, 103, 100, 98, 102, 49, 100, 55, 98, 54, 96]]).decode('utf-8')
 API_KEY = HEX_KEY.encode()
-REGION_LANG = {bytes([_x ^ 83 for _x in [30, 22]]).decode('utf-8'): bytes([_x ^ 83 for _x in [50, 33]]).decode('utf-8'), bytes([_x ^ 83 for _x in [26, 29, 23]]).decode('utf-8'): bytes([_x ^ 83 for _x in [59, 58]]).decode('utf-8'), bytes([_x ^ 83 for _x in [26, 23]]).decode('utf-8'): bytes([_x ^ 83 for _x in [58, 55]]).decode('utf-8'), bytes([_x ^ 83 for _x in [5, 29]]).decode('utf-8'): bytes([_x ^ 83 for _x in [37, 58]]).decode('utf-8'), bytes([_x ^ 83 for _x in [7, 27]]).decode('utf-8'): bytes([_x ^ 83 for _x in [39, 59]]).decode('utf-8'), bytes([_x ^ 83 for _x in [17, 23]]).decode('utf-8'): bytes([_x ^ 83 for _x in [49, 61]]).decode('utf-8'), bytes([_x ^ 83 for _x in [3, 24]]).decode('utf-8'): bytes([_x ^ 83 for _x in [38, 33]]).decode('utf-8'), bytes([_x ^ 83 for _x in [7, 4]]).decode('utf-8'): bytes([_x ^ 83 for _x in [41, 59]]).decode('utf-8'), bytes([_x ^ 83 for _x in [1, 6]]).decode('utf-8'): bytes([_x ^ 83 for _x in [33, 38]]).decode('utf-8'), bytes([_x ^ 83 for _x in [0, 18, 16]]).decode('utf-8'): bytes([_x ^ 83 for _x in [54, 32]]).decode('utf-8'), bytes([_x ^ 83 for _x in [17, 1]]).decode('utf-8'): bytes([_x ^ 83 for _x in [35, 39]]).decode('utf-8'), bytes([_x ^ 83 for _x in [29, 18]]).decode('utf-8'): bytes([_x ^ 83 for _x in [35, 39]]).decode('utf-8'), bytes([_x ^ 83 for _x in [0, 20]]).decode('utf-8'): bytes([_x ^ 83 for _x in [35, 39]]).decode('utf-8'), bytes([_x ^ 83 for _x in [6, 0]]).decode('utf-8'): bytes([_x ^ 83 for _x in [35, 39]]).decode('utf-8')}
+REGION_LANG = {bytes([_x ^ 83 for _x in [30, 22]]).decode('utf-8'): bytes([_x ^ 83 for _x in [50, 33]]).decode('utf-8'), bytes([_x ^ 83 for _x in [26, 29, 23]]).decode('utf-8'): bytes([_x ^ 83 for _x in [59, 58]]).decode('utf-8'), bytes([_x ^ 83 for _x in [26, 23]]).decode('utf-8'): bytes([_x ^ 83 for _x in [58, 55]]).decode('utf-8'), bytes([_x ^ 83 for _x in [5, 29]]).decode('utf-8'): bytes([_x ^ 83 for _x in [37, 58]]).decode('utf-8'), bytes([_x ^ 83 for _x in [7, 27]]).decode('utf-8'): bytes([_x ^ 83 for _x in [39, 59]]).decode('utf-8'), 'IND': bytes([_x ^ 83 for _x in [49, 61]]).decode('utf-8'), bytes([_x ^ 83 for _x in [3, 24]]).decode('utf-8'): bytes([_x ^ 83 for _x in [38, 33]]).decode('utf-8'), bytes([_x ^ 83 for _x in [7, 4]]).decode('utf-8'): bytes([_x ^ 83 for _x in [41, 59]]).decode('utf-8'), bytes([_x ^ 83 for _x in [1, 6]]).decode('utf-8'): bytes([_x ^ 83 for _x in [33, 38]]).decode('utf-8'), bytes([_x ^ 83 for _x in [0, 18, 16]]).decode('utf-8'): bytes([_x ^ 83 for _x in [54, 32]]).decode('utf-8'), bytes([_x ^ 83 for _x in [17, 1]]).decode('utf-8'): bytes([_x ^ 83 for _x in [35, 39]]).decode('utf-8'), bytes([_x ^ 83 for _x in [29, 18]]).decode('utf-8'): bytes([_x ^ 83 for _x in [35, 39]]).decode('utf-8'), bytes([_x ^ 83 for _x in [0, 20]]).decode('utf-8'): bytes([_x ^ 83 for _x in [35, 39]]).decode('utf-8'), bytes([_x ^ 83 for _x in [6, 0]]).decode('utf-8'): bytes([_x ^ 83 for _x in [35, 39]]).decode('utf-8')}
 WEB_HOST = bytes([_x ^ 83 for _x in [99, 125, 99, 125, 99, 125, 99]]).decode('utf-8')
 WEB_PORT = 20333
 CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -183,7 +183,7 @@ ANTI_AFK_MIN_INTERVAL = 1.8
 ANTI_AFK_MAX_INTERVAL = 3.5
 MATCH_SEARCH_TIMEOUT = 45.0
 MATCH_WATCHDOG_CHECK = 10.0
-REGION_ROTATION_LIST = [bytes([_x ^ 83 for _x in [26, 23]]).decode('utf-8'), bytes([_x ^ 83 for _x in [0, 20]]).decode('utf-8'), bytes([_x ^ 83 for _x in [7, 27]]).decode('utf-8'), bytes([_x ^ 83 for _x in [30, 10]]).decode('utf-8'), bytes([_x ^ 83 for _x in [5, 29]]).decode('utf-8'), bytes([_x ^ 83 for _x in [3, 27]]).decode('utf-8')]
+REGION_ROTATION_LIST = ["IND"]
 REGION_ROTATE_EVERY_N = 2
 MAX_SEARCH_ATTEMPTS = 12
 SAFE_PLAY_MODE = True
@@ -266,8 +266,7 @@ GEN_GgreBlob = bytes.fromhex('47475245010101006d020000b260ee08e1f86b4c57f9c70f86
 GEN_LoginDataApi = bytes([_x ^ 83 for _x in [59, 39, 39, 35, 105, 124, 124, 98, 103, 107, 125, 98, 98, 96, 125, 97, 102, 125, 97, 99, 99, 105, 97, 107, 103, 106, 124, 52, 54, 39, 63, 60, 52, 58, 61, 55, 50, 39, 50]]).decode('utf-8')
 
 _GEN_REGIONAL_IPS = {
-    "BD":  ["103.145.210.140", "103.191.178.178", "103.191.179.228", "103.205.180.12", "103.108.144.50"],
-    "IND": ["103.212.144.10", "49.36.128.45", "106.51.72.18", "117.211.89.20"],
+    "IND": ["103.212.144.10", "49.36.128.45", "106.51.72.18", "117.211.89.20", "103.55.108.42", "157.48.112.19"],
     "ME":  ["178.130.120.15", "82.167.12.33", "212.100.220.14"],
     "SG":  ["103.252.112.5", "118.189.15.22", "165.225.112.44"],
     "ID":  ["103.10.66.12", "180.252.88.19", "114.124.200.55"],
@@ -280,21 +279,20 @@ _GEN_REGIONAL_IPS = {
 }
 
 _GEN_REGION_LANG = {
-    "BD": "bn", "IND": "hi", "PK": "ur", "SG": "en", "ID": "id",
+    "IND": "hi", "PK": "ur", "SG": "en", "ID": "id",
     "ME": "ar", "CIS": "ru", "TH": "th", "EU": "en", "US": "en",
     "SAC": "es", "LK": "en", "VN": "vi", "BR": "pt", "NA": "en",
 }
 
 _GEN_FALLBACK_HOSTS = {
-    "BD":  "loginbp.ppmainecoonghj.com",
     "IND": "loginbp.ggmainpugachev.com",
-    "default": "loginbp.ppmainecoonghj.com",
+    "default": "loginbp.ggmainpugachev.com",
 }
 _GEN_FALLBACK_OB  = "OB55"
 _GEN_FALLBACK_VER = "1.132.21"
 
 def _gen_choose_region(reg, host, access_tok, open_id):
-    """MajorLogin এর আগে ChooseRegion call করে — version server region support না থাকলে force করে BD/IND etc."""
+    """Sets region to IND before MajorLogin."""
     try:
         import struct as _struct
         
@@ -321,8 +319,8 @@ def _gen_choose_region(reg, host, access_tok, open_id):
     except Exception:
         return False
 
-def _gen_veraddr(region="BD"):
-    reg = str(region or "BD").upper()
+def _gen_veraddr(region="IND"):
+    reg = str(region or "IND").upper()
     lang = _GEN_REGION_LANG.get(reg, "en")
     fallback_host = _GEN_FALLBACK_HOSTS.get(reg, _GEN_FALLBACK_HOSTS["default"])
     try:
@@ -353,10 +351,10 @@ def _gen_veraddr(region="BD"):
     except Exception:
         
         return (_GEN_FALLBACK_OB, _GEN_FALLBACK_VER, fallback_host)
-GEN_NAME_PREFIX = "ZX_"
+GEN_NAME_PREFIX = "XIRUS_"
 _USED_NICKS = set()
-_ZX_NICK_ROOTS = (
-    "ZX", "VEX", "NYX", "KAI", "REX", "ZYN", "AERO", "NOVA",
+_XIRUS_NICK_ROOTS = (
+    "XIRUS", "MODZ", "VEX", "NYX", "KAI", "REX", "ZYN", "AERO", "NOVA",
     "LYNX", "APEX", "KRON", "ZEPH", "VORT", "DRIF", "PYRO", "CYBR",
     "SOLA", "AXEL", "RYU", "KAZE", "SORA", "ZERO", "BLAZ", "ECHO",
     "FLUX", "ONYX", "VENO", "RIFT", "STRX", "NEON", "JADE", "FANG",
@@ -364,38 +362,38 @@ _ZX_NICK_ROOTS = (
     "SHAD", "WOLF", "HAWK", "HYPR", "PULS", "GRIM", "MYTH", "CRYO",
     "ARCO", "NEXO", "ORIX", "VEXA", "KYRO", "ZORA", "XENO", "VALK",
 )
-_ZX_NICK_SEPS = ("", "_", "·", "x", "z", "v")
-_ZX_SUPERS = "¹²³⁴⁵⁶⁷⁸⁹⁰"
+_XIRUS_NICK_SEPS = ("", "_", "·", "x", "z", "v")
+_XIRUS_SUPERS = "¹²³⁴⁵⁶⁷⁸⁹⁰"
 
 def _gen_unique_nick():
-    alnum = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+    alnum = "ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴩqʀꜱᴛᴜᴠᴡxʏᴢ"
     for _ in range(40):
         style = random.randint(0, 3)
-        root = random.choice(_ZX_NICK_ROOTS)
-        sep = random.choice(_ZX_NICK_SEPS)
+        root = random.choice(_XIRUS_NICK_ROOTS)
+        sep = random.choice(_XIRUS_NICK_SEPS)
         if style == 0:
-            base = f"ZX{sep}{root}" if root != "ZX" else f"ZX{sep}{random.choice(_ZX_NICK_ROOTS[1:])}"
+            base = f"xɪʀᴜꜱ{sep}{root}" if root != "XIRUS" else f"xɪʀᴜꜱ{sep}ᴍᴏᴅᴢ"
             rem = max(1, 12 - len(base))
-            tail = "".join(random.choices(_ZX_SUPERS, k=min(rem, random.randint(2, 4))))
+            tail = "".join(random.choices(_XIRUS_SUPERS, k=min(rem, random.randint(2, 4))))
             cand = (base + tail)[:12]
         elif style == 1:
             rem = max(2, 12 - len(root) - len(sep))
             tail = "".join(random.choices(alnum, k=min(rem, random.randint(3, 5))))
             cand = f"{root}{sep}{tail}"[:12]
         elif style == 2:
-            r2 = random.choice(_ZX_NICK_ROOTS)
+            r2 = random.choice(_XIRUS_NICK_ROOTS)
             if r2 == root:
-                r2 = random.choice(_ZX_NICK_ROOTS[1:])
-            tag = "".join(random.choices(_ZX_SUPERS, k=2))
+                r2 = random.choice(_XIRUS_NICK_ROOTS[1:])
+            tag = "".join(random.choices(_XIRUS_SUPERS, k=2))
             cand = f"{root[:4]}{sep}{r2[:4]}{tag}"[:12]
         else:
             code = "".join(random.choices(alnum, k=4))
-            sup = "".join(random.choices(_ZX_SUPERS, k=2))
-            cand = f"ZX{sep}{root[:3]}{code}{sup}"[:12]
+            sup = "".join(random.choices(_XIRUS_SUPERS, k=2))
+            cand = f"XM{sep}{root[:3]}{code}{sup}"[:12]
         if len(cand) >= 6 and cand not in _USED_NICKS:
             _USED_NICKS.add(cand)
             return cand
-    fallback = f"ZX{''.join(random.choices(alnum, k=6))}{random.randint(10, 99)}"[:12]
+    fallback = f"XM{''.join(random.choices(alnum, k=6))}{random.randint(10, 99)}"[:12]
     _USED_NICKS.add(fallback)
     return fallback
 
@@ -528,18 +526,13 @@ def _gen_save_account(uid, pwd):
         except Exception as e:
             print(f"  JSON Save error: {e}")
 
-def _gen_one_account(ver, ob, host, region="BD"):
-    """
-    guest_generator.py এর লজিক মার্জ করা হয়েছে:
-    - Regional IP দিয়ে MajorRegister — BD/IND etc. এর জন্য authentic IP ব্যবহার
-    - ChooseRegion fallback — version server এ region support না থাকলেও কাজ করে
-    - MajorRegister fail হলে ChooseRegion call করে retry
-    """
-    reg = str(region or "BD").upper()
+def _gen_one_account(ver, ob, host, region="IND"):
+    """XIRUS MODZ IND Guest Account Generator."""
+    reg = "IND"
     Uid, Pwd, Sig = _gen_reg(ver)
     AccessTok, OpenId = _gen_accs(Uid, Pwd, ver)
 
-    _ip_pool = _GEN_REGIONAL_IPS.get(reg, _GEN_REGIONAL_IPS.get("BD", ["103.145.210.140"]))
+    _ip_pool = _GEN_REGIONAL_IPS.get("IND", ["103.212.144.10"])
     _client_ip = random.choice(_ip_pool)
 
     reg_ok = False
@@ -577,22 +570,25 @@ def _gen_one_account(ver, ob, host, region="BD"):
 
     return (Uid, Pwd, Nick, reg_ok)
 
+_LAST_GEN_LOG = ""
+
 def _render_gen_box(region: str, done: int, total: int, status: str, uid_list: list) -> None:
-    bar_len = 16
+    global _LAST_GEN_LOG
+    bar_len = 14
     filled = int(bar_len * done / total) if total > 0 else 0
-    bar = "█" * filled + "░" * (bar_len - filled)
+    bar = "▰" * filled + "▱" * (bar_len - filled)
     pct = int(100 * done / total) if total > 0 else 0
     t_str = datetime.now().strftime("%H:%M:%S")
-    uid_tail = f" | UID: {uid_list[-1]}" if uid_list else ""
-    print(
-        f"\033[90m[{t_str}] \033[1;96m[ZX GEN · {region:<3}] \033[93m[{bar}] {pct:3d}% ({done}/{total}) \033[97m{status}\033[92m{uid_tail}\033[0m",
-        flush=True,
-    )
+    uid_tail = f" · UID {uid_list[-1]}" if uid_list else ""
+    line = f" [38;5;244m{t_str} [0m  [38;5;197m┃ [0m  [1;38;5;51mXIRUS MODZ [0m  [38;5;201m[IND] [0m  [38;5;213m{bar} [0m  [1;97m{pct:3d}% [0m ({done}/{total})  [38;5;252m{status} [1;38;5;84m{uid_tail} [0m"
+    if line != _LAST_GEN_LOG:
+        _LAST_GEN_LOG = line
+        print(line, flush=True)
 
 
-async def auto_generate_accounts(count=4, region="BD"):
+async def auto_generate_accounts(count=4, region="IND"):
     global _UI_DASHBOARD_ACTIVE
-    reg = str(region or "BD").upper()
+    reg = "IND"
     prev_ui = _UI_DASHBOARD_ACTIVE
     _UI_DASHBOARD_ACTIVE = True
     created_list = []
@@ -789,22 +785,67 @@ _FIELD_SIZES = {0: 1, 1: 2, 2: 2, 3: 1, 4: 2}
 _FIELD_NAMES = {0: bytes([_x ^ 83 for _x in [32, 54, 61, 55, 28, 35, 39, 58, 60, 61]]).decode('utf-8'), 1: bytes([_x ^ 83 for _x in [48, 62, 55]]).decode('utf-8'), 2: bytes([_x ^ 83 for _x in [60, 33, 55, 54, 33, 26, 55]]).decode('utf-8'), 3: bytes([_x ^ 83 for _x in [53, 63, 50, 52, 32]]).decode('utf-8'), 4: bytes([_x ^ 83 for _x in [63, 54, 61, 52, 39, 59]]).decode('utf-8')}
 
 class Colors:
-    GREEN = bytes([_x ^ 83 for _x in [72, 8, 106, 97, 62]]).decode('utf-8')
-    FAIL = bytes([_x ^ 83 for _x in [72, 8, 106, 98, 62]]).decode('utf-8')
-    WARNING = bytes([_x ^ 83 for _x in [72, 8, 106, 96, 62]]).decode('utf-8')
-    CYAN = bytes([_x ^ 83 for _x in [72, 8, 106, 101, 62]]).decode('utf-8')
-    MAGENTA = bytes([_x ^ 83 for _x in [72, 8, 106, 102, 62]]).decode('utf-8')
-    WHITE = bytes([_x ^ 83 for _x in [72, 8, 106, 100, 62]]).decode('utf-8')
-    HEADER = bytes([_x ^ 83 for _x in [72, 8, 106, 102, 62]]).decode('utf-8')
-    ENDC = bytes([_x ^ 83 for _x in [72, 8, 99, 62]]).decode('utf-8')
-    RESET = bytes([_x ^ 83 for _x in [72, 8, 99, 62]]).decode('utf-8')
+    GREEN = "\033[1;38;5;84m"
+    FAIL = "\033[1;38;5;197m"
+    WARNING = "\033[1;38;5;214m"
+    CYAN = "\033[1;38;5;51m"
+    MAGENTA = "\033[1;38;5;201m"
+    WHITE = "\033[38;5;253m"
+    HEADER = "\033[1;38;5;197m"
+    ENDC = "\033[0m"
+    RESET = "\033[0m"
+
+_NOISY_LOG_PREFIXES = (
+    "MAJOR-LOGIN status=",
+    "[PING]",
+    "[BR] search sent",
+    "[MOVE]",
+    "[AFK]",
+    "[TEAM-IN ",
+    "[RAW-IN ",
+    "[PK] Room=",
+    "[CACHE] Saved",
+    "[CACHE] ",
+    "[LEVEL] ",
+    "[SQUAD] Sent invites",
+    "[SQUAD] Waiting for full",
+    "[SQUAD] Forming team",
+    "[SEARCH] Still searching",
+    "[MATCH #",
+    "[LOGIN] Guest ",
+    "[LOGIN] UID ",
+)
+
+_ALLOW_MATCH_SUBSTRINGS = (
+    "UDP Handshake",
+    "Finished naturally",
+    "Complete |",
+    "END cmd=",
+)
+
+def _is_clean_log(msg: str) -> bool:
+    s = str(msg or "").strip()
+    if not s:
+        return False
+    if s.startswith("[MATCH #"):
+        return any(k in s for k in _ALLOW_MATCH_SUBSTRINGS)
+    for p in _NOISY_LOG_PREFIXES:
+        if s.startswith(p):
+            return False
+    return True
 
 def _pb(tag, t, color=Colors.WHITE):
     try:
         if not isinstance(bot_state, _StubState):
             return
-        t_str = datetime.now().strftime(bytes([_x ^ 83 for _x in [118, 27, 105, 118, 30, 105, 118, 0]]).decode('utf-8'))
-        print(f'{color}[{t_str}] [ZX{tag}] {t}{Colors.RESET}', flush=True)
+        if not _is_clean_log(t):
+            return
+        t_str = datetime.now().strftime("%H:%M:%S")
+        tag_clean = tag.strip()
+        badge = "\033[1;38;5;51mXIRUS MODZ\033[0m"
+        if tag_clean:
+            badge += f" \033[38;5;201m{tag_clean}\033[0m"
+        print(f"\033[38;5;244m{t_str}\033[0m \033[38;5;197m┃\033[0m {badge} \033[38;5;197m›\033[0m {color}{t}\033[0m", flush=True)
     except Exception:
         pass
 
@@ -1060,7 +1101,7 @@ def cache_get(uid):
                         if str(a.get(bytes([_x ^ 83 for _x in [38, 58, 55]]).decode('utf-8'))) == str(uid):
                             jwt = a.get(bytes([_x ^ 83 for _x in [57, 36, 39, 12, 39, 60, 56, 54, 61]]).decode('utf-8')) or a.get(bytes([_x ^ 83 for _x in [39, 60, 56, 54, 61]]).decode('utf-8'))
                             if jwt:
-                                e = {bytes([_x ^ 83 for _x in [50, 48, 48, 60, 38, 61, 39, 12, 58, 55]]).decode('utf-8'): int(a.get(bytes([_x ^ 83 for _x in [50, 48, 48, 60, 38, 61, 39, 12, 58, 55]]).decode('utf-8')) or uid), bytes([_x ^ 83 for _x in [61, 58, 48, 56, 61, 50, 62, 54]]).decode('utf-8'): a.get(bytes([_x ^ 83 for _x in [61, 58, 48, 56, 61, 50, 62, 54]]).decode('utf-8')) or a.get(bytes([_x ^ 83 for _x in [61, 50, 62, 54]]).decode('utf-8')) or f'ZX_{str(uid)[-4:]}', bytes([_x ^ 83 for _x in [33, 54, 52, 58, 60, 61]]).decode('utf-8'): a.get(bytes([_x ^ 83 for _x in [33, 54, 52, 58, 60, 61]]).decode('utf-8'), bytes([_x ^ 83 for _x in [17, 23]]).decode('utf-8')), bytes([_x ^ 83 for _x in [63, 54, 37, 54, 63]]).decode('utf-8'): int(a.get(bytes([_x ^ 83 for _x in [63, 54, 37, 54, 63]]).decode('utf-8'), 2) or 2), bytes([_x ^ 83 for _x in [54, 43, 35]]).decode('utf-8'): int(a.get(bytes([_x ^ 83 for _x in [54, 43, 35]]).decode('utf-8'), 48) or 48), bytes([_x ^ 83 for _x in [63, 58, 56, 54, 32]]).decode('utf-8'): 0, bytes([_x ^ 83 for _x in [39, 60, 56, 54, 61]]).decode('utf-8'): jwt, bytes([_x ^ 83 for _x in [32, 54, 33, 37, 54, 33, 12, 39, 58, 62, 54]]).decode('utf-8'): int(a.get(bytes([_x ^ 83 for _x in [32, 54, 33, 37, 54, 33, 12, 39, 58, 62, 54]]).decode('utf-8')) or time.time()), bytes([_x ^ 83 for _x in [50, 54, 32, 12, 50, 56]]).decode('utf-8'): bytes.fromhex(a['aes_ak']) if a.get(bytes([_x ^ 83 for _x in [50, 54, 32, 12, 50, 56]]).decode('utf-8')) and isinstance(a['aes_ak'], str) else a.get(bytes([_x ^ 83 for _x in [50, 54, 32, 12, 50, 56]]).decode('utf-8')) or AES_KEY, bytes([_x ^ 83 for _x in [58, 37, 12, 58]]).decode('utf-8'): bytes.fromhex(a['iv_i']) if a.get(bytes([_x ^ 83 for _x in [58, 37, 12, 58]]).decode('utf-8')) and isinstance(a['iv_i'], str) else a.get(bytes([_x ^ 83 for _x in [58, 37, 12, 58]]).decode('utf-8')) or AES_IV, bytes([_x ^ 83 for _x in [53, 38, 61, 48, 39, 58, 60, 61, 50, 63, 12, 50, 55, 55, 33, 32]]).decode('utf-8'): a.get(bytes([_x ^ 83 for _x in [53, 38, 61, 48, 39, 58, 60, 61, 50, 63, 12, 50, 55, 55, 33, 32]]).decode('utf-8')) or bytes([_x ^ 83 for _x in [97, 99, 97, 125, 107, 98, 125, 98, 99, 101, 125, 106, 103, 105, 96, 106, 101, 106, 106]]).decode('utf-8'), bytes([_x ^ 83 for _x in [58, 61, 53, 60, 33, 62, 50, 39, 58, 60, 61, 50, 63, 12, 50, 55, 55, 33, 32]]).decode('utf-8'): a.get(bytes([_x ^ 83 for _x in [58, 61, 53, 60, 33, 62, 50, 39, 58, 60, 61, 50, 63, 12, 50, 55, 55, 33, 32]]).decode('utf-8')) or bytes([_x ^ 83 for _x in [97, 99, 97, 125, 107, 98, 125, 98, 99, 101, 125, 98, 96, 105, 96, 106, 107, 99, 98]]).decode('utf-8'), bytes([_x ^ 83 for _x in [33, 54, 63, 54, 50, 32, 54, 12, 37, 54, 33, 32, 58, 60, 61]]).decode('utf-8'): bytes([_x ^ 83 for _x in [28, 17, 102, 102]]).decode('utf-8'), bytes([_x ^ 83 for _x in [48, 63, 58, 54, 61, 39, 12, 37, 54, 33, 32, 58, 60, 61]]).decode('utf-8'): bytes([_x ^ 83 for _x in [98, 125, 98, 96, 97, 125, 97, 98]]).decode('utf-8'), bytes([_x ^ 83 for _x in [32, 54, 33, 37, 54, 33, 12, 38, 33, 63]]).decode('utf-8'): a.get(bytes([_x ^ 83 for _x in [32, 54, 33, 37, 54, 33, 12, 38, 33, 63]]).decode('utf-8')) or bytes([_x ^ 83 for _x in [59, 39, 39, 35, 32, 105, 124, 124, 48, 63, 58, 54, 61, 39, 49, 35, 125, 35, 35, 62, 50, 58, 61, 54, 48, 60, 60, 61, 52, 59, 57, 125, 48, 60, 62]]).decode('utf-8'), bytes([_x ^ 83 for _x in [63, 60, 52, 58, 61, 12, 59, 60, 32, 39]]).decode('utf-8'): a.get(bytes([_x ^ 83 for _x in [32, 54, 33, 37, 54, 33, 12, 38, 33, 63]]).decode('utf-8')) or bytes([_x ^ 83 for _x in [59, 39, 39, 35, 32, 105, 124, 124, 48, 63, 58, 54, 61, 39, 49, 35, 125, 35, 35, 62, 50, 58, 61, 54, 48, 60, 60, 61, 52, 59, 57, 125, 48, 60, 62]]).decode('utf-8'), bytes([_x ^ 83 for _x in [63, 60, 52, 58, 61, 12, 35, 50, 42, 63, 60, 50, 55, 12, 55, 50, 39, 50]]).decode('utf-8'): b'', bytes([_x ^ 83 for _x in [50, 38, 39, 59, 12, 39, 42, 35, 54]]).decode('utf-8'): bytes([_x ^ 83 for _x in [52, 38, 54, 32, 39]]).decode('utf-8'), bytes([_x ^ 83 for _x in [50, 38, 39, 59, 12, 38, 58, 55]]).decode('utf-8'): str(uid), bytes([_x ^ 83 for _x in [50, 38, 39, 59, 12, 35, 50, 32, 32, 36, 60, 33, 55]]).decode('utf-8'): a.get(bytes([_x ^ 83 for _x in [35, 50, 32, 32, 36, 60, 33, 55]]).decode('utf-8'), ''), bytes([_x ^ 83 for _x in [50, 48, 48, 54, 32, 32, 12, 39, 60, 56, 54, 61]]).decode('utf-8'): a.get(bytes([_x ^ 83 for _x in [50, 48, 48, 54, 32, 32, 12, 39, 60, 56, 54, 61]]).decode('utf-8'), ''), bytes([_x ^ 83 for _x in [48, 50, 48, 59, 54, 55, 12, 50, 39]]).decode('utf-8'): time.time()}
+                                e = {bytes([_x ^ 83 for _x in [50, 48, 48, 60, 38, 61, 39, 12, 58, 55]]).decode('utf-8'): int(a.get(bytes([_x ^ 83 for _x in [50, 48, 48, 60, 38, 61, 39, 12, 58, 55]]).decode('utf-8')) or uid), bytes([_x ^ 83 for _x in [61, 58, 48, 56, 61, 50, 62, 54]]).decode('utf-8'): a.get(bytes([_x ^ 83 for _x in [61, 58, 48, 56, 61, 50, 62, 54]]).decode('utf-8')) or a.get(bytes([_x ^ 83 for _x in [61, 50, 62, 54]]).decode('utf-8')) or f'XIRUS_{str(uid)[-4:]}', bytes([_x ^ 83 for _x in [33, 54, 52, 58, 60, 61]]).decode('utf-8'): a.get(bytes([_x ^ 83 for _x in [33, 54, 52, 58, 60, 61]]).decode('utf-8'), 'IND'), bytes([_x ^ 83 for _x in [63, 54, 37, 54, 63]]).decode('utf-8'): int(a.get(bytes([_x ^ 83 for _x in [63, 54, 37, 54, 63]]).decode('utf-8'), 2) or 2), bytes([_x ^ 83 for _x in [54, 43, 35]]).decode('utf-8'): int(a.get(bytes([_x ^ 83 for _x in [54, 43, 35]]).decode('utf-8'), 48) or 48), bytes([_x ^ 83 for _x in [63, 58, 56, 54, 32]]).decode('utf-8'): 0, bytes([_x ^ 83 for _x in [39, 60, 56, 54, 61]]).decode('utf-8'): jwt, bytes([_x ^ 83 for _x in [32, 54, 33, 37, 54, 33, 12, 39, 58, 62, 54]]).decode('utf-8'): int(a.get(bytes([_x ^ 83 for _x in [32, 54, 33, 37, 54, 33, 12, 39, 58, 62, 54]]).decode('utf-8')) or time.time()), bytes([_x ^ 83 for _x in [50, 54, 32, 12, 50, 56]]).decode('utf-8'): bytes.fromhex(a['aes_ak']) if a.get(bytes([_x ^ 83 for _x in [50, 54, 32, 12, 50, 56]]).decode('utf-8')) and isinstance(a['aes_ak'], str) else a.get(bytes([_x ^ 83 for _x in [50, 54, 32, 12, 50, 56]]).decode('utf-8')) or AES_KEY, bytes([_x ^ 83 for _x in [58, 37, 12, 58]]).decode('utf-8'): bytes.fromhex(a['iv_i']) if a.get(bytes([_x ^ 83 for _x in [58, 37, 12, 58]]).decode('utf-8')) and isinstance(a['iv_i'], str) else a.get(bytes([_x ^ 83 for _x in [58, 37, 12, 58]]).decode('utf-8')) or AES_IV, bytes([_x ^ 83 for _x in [53, 38, 61, 48, 39, 58, 60, 61, 50, 63, 12, 50, 55, 55, 33, 32]]).decode('utf-8'): a.get(bytes([_x ^ 83 for _x in [53, 38, 61, 48, 39, 58, 60, 61, 50, 63, 12, 50, 55, 55, 33, 32]]).decode('utf-8')) or bytes([_x ^ 83 for _x in [97, 99, 97, 125, 107, 98, 125, 98, 99, 101, 125, 106, 103, 105, 96, 106, 101, 106, 106]]).decode('utf-8'), bytes([_x ^ 83 for _x in [58, 61, 53, 60, 33, 62, 50, 39, 58, 60, 61, 50, 63, 12, 50, 55, 55, 33, 32]]).decode('utf-8'): a.get(bytes([_x ^ 83 for _x in [58, 61, 53, 60, 33, 62, 50, 39, 58, 60, 61, 50, 63, 12, 50, 55, 55, 33, 32]]).decode('utf-8')) or bytes([_x ^ 83 for _x in [97, 99, 97, 125, 107, 98, 125, 98, 99, 101, 125, 98, 96, 105, 96, 106, 107, 99, 98]]).decode('utf-8'), bytes([_x ^ 83 for _x in [33, 54, 63, 54, 50, 32, 54, 12, 37, 54, 33, 32, 58, 60, 61]]).decode('utf-8'): bytes([_x ^ 83 for _x in [28, 17, 102, 102]]).decode('utf-8'), bytes([_x ^ 83 for _x in [48, 63, 58, 54, 61, 39, 12, 37, 54, 33, 32, 58, 60, 61]]).decode('utf-8'): bytes([_x ^ 83 for _x in [98, 125, 98, 96, 97, 125, 97, 98]]).decode('utf-8'), bytes([_x ^ 83 for _x in [32, 54, 33, 37, 54, 33, 12, 38, 33, 63]]).decode('utf-8'): a.get(bytes([_x ^ 83 for _x in [32, 54, 33, 37, 54, 33, 12, 38, 33, 63]]).decode('utf-8')) or bytes([_x ^ 83 for _x in [59, 39, 39, 35, 32, 105, 124, 124, 48, 63, 58, 54, 61, 39, 49, 35, 125, 35, 35, 62, 50, 58, 61, 54, 48, 60, 60, 61, 52, 59, 57, 125, 48, 60, 62]]).decode('utf-8'), bytes([_x ^ 83 for _x in [63, 60, 52, 58, 61, 12, 59, 60, 32, 39]]).decode('utf-8'): a.get(bytes([_x ^ 83 for _x in [32, 54, 33, 37, 54, 33, 12, 38, 33, 63]]).decode('utf-8')) or bytes([_x ^ 83 for _x in [59, 39, 39, 35, 32, 105, 124, 124, 48, 63, 58, 54, 61, 39, 49, 35, 125, 35, 35, 62, 50, 58, 61, 54, 48, 60, 60, 61, 52, 59, 57, 125, 48, 60, 62]]).decode('utf-8'), bytes([_x ^ 83 for _x in [63, 60, 52, 58, 61, 12, 35, 50, 42, 63, 60, 50, 55, 12, 55, 50, 39, 50]]).decode('utf-8'): b'', bytes([_x ^ 83 for _x in [50, 38, 39, 59, 12, 39, 42, 35, 54]]).decode('utf-8'): bytes([_x ^ 83 for _x in [52, 38, 54, 32, 39]]).decode('utf-8'), bytes([_x ^ 83 for _x in [50, 38, 39, 59, 12, 38, 58, 55]]).decode('utf-8'): str(uid), bytes([_x ^ 83 for _x in [50, 38, 39, 59, 12, 35, 50, 32, 32, 36, 60, 33, 55]]).decode('utf-8'): a.get(bytes([_x ^ 83 for _x in [35, 50, 32, 32, 36, 60, 33, 55]]).decode('utf-8'), ''), bytes([_x ^ 83 for _x in [50, 48, 48, 54, 32, 32, 12, 39, 60, 56, 54, 61]]).decode('utf-8'): a.get(bytes([_x ^ 83 for _x in [50, 48, 48, 54, 32, 32, 12, 39, 60, 56, 54, 61]]).decode('utf-8'), ''), bytes([_x ^ 83 for _x in [48, 50, 48, 59, 54, 55, 12, 50, 39]]).decode('utf-8'): time.time()}
                                 cache[str(uid)] = e
                                 break
             except Exception:
@@ -1078,7 +1119,7 @@ def cache_get(uid):
                                     if str(a.get(bytes([_x ^ 83 for _x in [38, 58, 55]]).decode('utf-8'))) == str(uid):
                                         jwt = a.get(bytes([_x ^ 83 for _x in [57, 36, 39, 12, 39, 60, 56, 54, 61]]).decode('utf-8')) or a.get(bytes([_x ^ 83 for _x in [39, 60, 56, 54, 61]]).decode('utf-8'))
                                         if jwt:
-                                            e = {bytes([_x ^ 83 for _x in [50, 48, 48, 60, 38, 61, 39, 12, 58, 55]]).decode('utf-8'): int(a.get(bytes([_x ^ 83 for _x in [50, 48, 48, 60, 38, 61, 39, 12, 58, 55]]).decode('utf-8')) or uid), bytes([_x ^ 83 for _x in [61, 58, 48, 56, 61, 50, 62, 54]]).decode('utf-8'): a.get(bytes([_x ^ 83 for _x in [61, 58, 48, 56, 61, 50, 62, 54]]).decode('utf-8')) or a.get(bytes([_x ^ 83 for _x in [61, 50, 62, 54]]).decode('utf-8')) or f'ZX_{str(uid)[-4:]}', bytes([_x ^ 83 for _x in [33, 54, 52, 58, 60, 61]]).decode('utf-8'): tdata.get(bytes([_x ^ 83 for _x in [33, 54, 52, 58, 60, 61]]).decode('utf-8'), bytes([_x ^ 83 for _x in [17, 23]]).decode('utf-8')), bytes([_x ^ 83 for _x in [63, 54, 37, 54, 63]]).decode('utf-8'): int(a.get(bytes([_x ^ 83 for _x in [63, 54, 37, 54, 63]]).decode('utf-8'), 2) or 2), bytes([_x ^ 83 for _x in [54, 43, 35]]).decode('utf-8'): int(a.get(bytes([_x ^ 83 for _x in [54, 43, 35]]).decode('utf-8'), 48) or 48), bytes([_x ^ 83 for _x in [63, 58, 56, 54, 32]]).decode('utf-8'): 0, bytes([_x ^ 83 for _x in [39, 60, 56, 54, 61]]).decode('utf-8'): jwt, bytes([_x ^ 83 for _x in [32, 54, 33, 37, 54, 33, 12, 39, 58, 62, 54]]).decode('utf-8'): int(a.get(bytes([_x ^ 83 for _x in [32, 54, 33, 37, 54, 33, 12, 39, 58, 62, 54]]).decode('utf-8')) or time.time()), bytes([_x ^ 83 for _x in [50, 54, 32, 12, 50, 56]]).decode('utf-8'): bytes.fromhex(a['aes_ak']) if a.get(bytes([_x ^ 83 for _x in [50, 54, 32, 12, 50, 56]]).decode('utf-8')) and isinstance(a['aes_ak'], str) else a.get(bytes([_x ^ 83 for _x in [50, 54, 32, 12, 50, 56]]).decode('utf-8')) or AES_KEY, bytes([_x ^ 83 for _x in [58, 37, 12, 58]]).decode('utf-8'): bytes.fromhex(a['iv_i']) if a.get(bytes([_x ^ 83 for _x in [58, 37, 12, 58]]).decode('utf-8')) and isinstance(a['iv_i'], str) else a.get(bytes([_x ^ 83 for _x in [58, 37, 12, 58]]).decode('utf-8')) or AES_IV, bytes([_x ^ 83 for _x in [53, 38, 61, 48, 39, 58, 60, 61, 50, 63, 12, 50, 55, 55, 33, 32]]).decode('utf-8'): a.get(bytes([_x ^ 83 for _x in [53, 38, 61, 48, 39, 58, 60, 61, 50, 63, 12, 50, 55, 55, 33, 32]]).decode('utf-8')) or bytes([_x ^ 83 for _x in [97, 99, 97, 125, 107, 98, 125, 98, 99, 101, 125, 106, 103, 105, 96, 106, 101, 106, 106]]).decode('utf-8'), bytes([_x ^ 83 for _x in [58, 61, 53, 60, 33, 62, 50, 39, 58, 60, 61, 50, 63, 12, 50, 55, 55, 33, 32]]).decode('utf-8'): a.get(bytes([_x ^ 83 for _x in [58, 61, 53, 60, 33, 62, 50, 39, 58, 60, 61, 50, 63, 12, 50, 55, 55, 33, 32]]).decode('utf-8')) or bytes([_x ^ 83 for _x in [97, 99, 97, 125, 107, 98, 125, 98, 99, 101, 125, 98, 96, 105, 96, 106, 107, 99, 98]]).decode('utf-8'), bytes([_x ^ 83 for _x in [33, 54, 63, 54, 50, 32, 54, 12, 37, 54, 33, 32, 58, 60, 61]]).decode('utf-8'): bytes([_x ^ 83 for _x in [28, 17, 102, 102]]).decode('utf-8'), bytes([_x ^ 83 for _x in [48, 63, 58, 54, 61, 39, 12, 37, 54, 33, 32, 58, 60, 61]]).decode('utf-8'): bytes([_x ^ 83 for _x in [98, 125, 98, 96, 97, 125, 97, 98]]).decode('utf-8'), bytes([_x ^ 83 for _x in [32, 54, 33, 37, 54, 33, 12, 38, 33, 63]]).decode('utf-8'): a.get(bytes([_x ^ 83 for _x in [32, 54, 33, 37, 54, 33, 12, 38, 33, 63]]).decode('utf-8')) or bytes([_x ^ 83 for _x in [59, 39, 39, 35, 32, 105, 124, 124, 48, 63, 58, 54, 61, 39, 49, 35, 125, 35, 35, 62, 50, 58, 61, 54, 48, 60, 60, 61, 52, 59, 57, 125, 48, 60, 62]]).decode('utf-8'), bytes([_x ^ 83 for _x in [63, 60, 52, 58, 61, 12, 59, 60, 32, 39]]).decode('utf-8'): a.get(bytes([_x ^ 83 for _x in [32, 54, 33, 37, 54, 33, 12, 38, 33, 63]]).decode('utf-8')) or bytes([_x ^ 83 for _x in [59, 39, 39, 35, 32, 105, 124, 124, 48, 63, 58, 54, 61, 39, 49, 35, 125, 35, 35, 62, 50, 58, 61, 54, 48, 60, 60, 61, 52, 59, 57, 125, 48, 60, 62]]).decode('utf-8'), bytes([_x ^ 83 for _x in [63, 60, 52, 58, 61, 12, 35, 50, 42, 63, 60, 50, 55, 12, 55, 50, 39, 50]]).decode('utf-8'): b'', bytes([_x ^ 83 for _x in [50, 38, 39, 59, 12, 39, 42, 35, 54]]).decode('utf-8'): bytes([_x ^ 83 for _x in [52, 38, 54, 32, 39]]).decode('utf-8'), bytes([_x ^ 83 for _x in [50, 38, 39, 59, 12, 38, 58, 55]]).decode('utf-8'): str(uid), bytes([_x ^ 83 for _x in [50, 38, 39, 59, 12, 35, 50, 32, 32, 36, 60, 33, 55]]).decode('utf-8'): a.get(bytes([_x ^ 83 for _x in [35, 50, 32, 32, 36, 60, 33, 55]]).decode('utf-8'), ''), bytes([_x ^ 83 for _x in [50, 48, 48, 54, 32, 32, 12, 39, 60, 56, 54, 61]]).decode('utf-8'): a.get(bytes([_x ^ 83 for _x in [50, 48, 48, 54, 32, 32, 12, 39, 60, 56, 54, 61]]).decode('utf-8'), ''), bytes([_x ^ 83 for _x in [48, 50, 48, 59, 54, 55, 12, 50, 39]]).decode('utf-8'): time.time()}
+                                            e = {bytes([_x ^ 83 for _x in [50, 48, 48, 60, 38, 61, 39, 12, 58, 55]]).decode('utf-8'): int(a.get(bytes([_x ^ 83 for _x in [50, 48, 48, 60, 38, 61, 39, 12, 58, 55]]).decode('utf-8')) or uid), bytes([_x ^ 83 for _x in [61, 58, 48, 56, 61, 50, 62, 54]]).decode('utf-8'): a.get(bytes([_x ^ 83 for _x in [61, 58, 48, 56, 61, 50, 62, 54]]).decode('utf-8')) or a.get(bytes([_x ^ 83 for _x in [61, 50, 62, 54]]).decode('utf-8')) or f'XIRUS_{str(uid)[-4:]}', bytes([_x ^ 83 for _x in [33, 54, 52, 58, 60, 61]]).decode('utf-8'): tdata.get(bytes([_x ^ 83 for _x in [33, 54, 52, 58, 60, 61]]).decode('utf-8'), 'IND'), bytes([_x ^ 83 for _x in [63, 54, 37, 54, 63]]).decode('utf-8'): int(a.get(bytes([_x ^ 83 for _x in [63, 54, 37, 54, 63]]).decode('utf-8'), 2) or 2), bytes([_x ^ 83 for _x in [54, 43, 35]]).decode('utf-8'): int(a.get(bytes([_x ^ 83 for _x in [54, 43, 35]]).decode('utf-8'), 48) or 48), bytes([_x ^ 83 for _x in [63, 58, 56, 54, 32]]).decode('utf-8'): 0, bytes([_x ^ 83 for _x in [39, 60, 56, 54, 61]]).decode('utf-8'): jwt, bytes([_x ^ 83 for _x in [32, 54, 33, 37, 54, 33, 12, 39, 58, 62, 54]]).decode('utf-8'): int(a.get(bytes([_x ^ 83 for _x in [32, 54, 33, 37, 54, 33, 12, 39, 58, 62, 54]]).decode('utf-8')) or time.time()), bytes([_x ^ 83 for _x in [50, 54, 32, 12, 50, 56]]).decode('utf-8'): bytes.fromhex(a['aes_ak']) if a.get(bytes([_x ^ 83 for _x in [50, 54, 32, 12, 50, 56]]).decode('utf-8')) and isinstance(a['aes_ak'], str) else a.get(bytes([_x ^ 83 for _x in [50, 54, 32, 12, 50, 56]]).decode('utf-8')) or AES_KEY, bytes([_x ^ 83 for _x in [58, 37, 12, 58]]).decode('utf-8'): bytes.fromhex(a['iv_i']) if a.get(bytes([_x ^ 83 for _x in [58, 37, 12, 58]]).decode('utf-8')) and isinstance(a['iv_i'], str) else a.get(bytes([_x ^ 83 for _x in [58, 37, 12, 58]]).decode('utf-8')) or AES_IV, bytes([_x ^ 83 for _x in [53, 38, 61, 48, 39, 58, 60, 61, 50, 63, 12, 50, 55, 55, 33, 32]]).decode('utf-8'): a.get(bytes([_x ^ 83 for _x in [53, 38, 61, 48, 39, 58, 60, 61, 50, 63, 12, 50, 55, 55, 33, 32]]).decode('utf-8')) or bytes([_x ^ 83 for _x in [97, 99, 97, 125, 107, 98, 125, 98, 99, 101, 125, 106, 103, 105, 96, 106, 101, 106, 106]]).decode('utf-8'), bytes([_x ^ 83 for _x in [58, 61, 53, 60, 33, 62, 50, 39, 58, 60, 61, 50, 63, 12, 50, 55, 55, 33, 32]]).decode('utf-8'): a.get(bytes([_x ^ 83 for _x in [58, 61, 53, 60, 33, 62, 50, 39, 58, 60, 61, 50, 63, 12, 50, 55, 55, 33, 32]]).decode('utf-8')) or bytes([_x ^ 83 for _x in [97, 99, 97, 125, 107, 98, 125, 98, 99, 101, 125, 98, 96, 105, 96, 106, 107, 99, 98]]).decode('utf-8'), bytes([_x ^ 83 for _x in [33, 54, 63, 54, 50, 32, 54, 12, 37, 54, 33, 32, 58, 60, 61]]).decode('utf-8'): bytes([_x ^ 83 for _x in [28, 17, 102, 102]]).decode('utf-8'), bytes([_x ^ 83 for _x in [48, 63, 58, 54, 61, 39, 12, 37, 54, 33, 32, 58, 60, 61]]).decode('utf-8'): bytes([_x ^ 83 for _x in [98, 125, 98, 96, 97, 125, 97, 98]]).decode('utf-8'), bytes([_x ^ 83 for _x in [32, 54, 33, 37, 54, 33, 12, 38, 33, 63]]).decode('utf-8'): a.get(bytes([_x ^ 83 for _x in [32, 54, 33, 37, 54, 33, 12, 38, 33, 63]]).decode('utf-8')) or bytes([_x ^ 83 for _x in [59, 39, 39, 35, 32, 105, 124, 124, 48, 63, 58, 54, 61, 39, 49, 35, 125, 35, 35, 62, 50, 58, 61, 54, 48, 60, 60, 61, 52, 59, 57, 125, 48, 60, 62]]).decode('utf-8'), bytes([_x ^ 83 for _x in [63, 60, 52, 58, 61, 12, 59, 60, 32, 39]]).decode('utf-8'): a.get(bytes([_x ^ 83 for _x in [32, 54, 33, 37, 54, 33, 12, 38, 33, 63]]).decode('utf-8')) or bytes([_x ^ 83 for _x in [59, 39, 39, 35, 32, 105, 124, 124, 48, 63, 58, 54, 61, 39, 49, 35, 125, 35, 35, 62, 50, 58, 61, 54, 48, 60, 60, 61, 52, 59, 57, 125, 48, 60, 62]]).decode('utf-8'), bytes([_x ^ 83 for _x in [63, 60, 52, 58, 61, 12, 35, 50, 42, 63, 60, 50, 55, 12, 55, 50, 39, 50]]).decode('utf-8'): b'', bytes([_x ^ 83 for _x in [50, 38, 39, 59, 12, 39, 42, 35, 54]]).decode('utf-8'): bytes([_x ^ 83 for _x in [52, 38, 54, 32, 39]]).decode('utf-8'), bytes([_x ^ 83 for _x in [50, 38, 39, 59, 12, 38, 58, 55]]).decode('utf-8'): str(uid), bytes([_x ^ 83 for _x in [50, 38, 39, 59, 12, 35, 50, 32, 32, 36, 60, 33, 55]]).decode('utf-8'): a.get(bytes([_x ^ 83 for _x in [35, 50, 32, 32, 36, 60, 33, 55]]).decode('utf-8'), ''), bytes([_x ^ 83 for _x in [50, 48, 48, 54, 32, 32, 12, 39, 60, 56, 54, 61]]).decode('utf-8'): a.get(bytes([_x ^ 83 for _x in [50, 48, 48, 54, 32, 32, 12, 39, 60, 56, 54, 61]]).decode('utf-8'), ''), bytes([_x ^ 83 for _x in [48, 50, 48, 59, 54, 55, 12, 50, 39]]).decode('utf-8'): time.time()}
                                             cache[str(uid)] = e
                                             break
                                 if e:
@@ -1089,7 +1130,7 @@ def cache_get(uid):
                 pass
     if not e or not e.get(bytes([_x ^ 83 for _x in [39, 60, 56, 54, 61]]).decode('utf-8')):
         return None
-    _reg_c = str(e.get(bytes([_x ^ 83 for _x in [33, 54, 52, 58, 60, 61]]).decode('utf-8')) or bytes([_x ^ 83 for _x in [17, 23]]).decode('utf-8')).upper()
+    _reg_c = str(e.get(bytes([_x ^ 83 for _x in [33, 54, 52, 58, 60, 61]]).decode('utf-8')) or 'IND').upper()
     _srv_c = str(e.get(bytes([_x ^ 83 for _x in [32, 54, 33, 37, 54, 33, 12, 38, 33, 63]]).decode('utf-8')) or '')
     _faddr_c = str(e.get(bytes([_x ^ 83 for _x in [53, 38, 61, 48, 39, 58, 60, 61, 50, 63, 12, 50, 55, 55, 33, 32]]).decode('utf-8')) or '')
     if _reg_c == bytes([_x ^ 83 for _x in [26, 29, 23]]).decode('utf-8') and (bytes([_x ^ 83 for _x in [48, 63, 58, 54, 61, 39, 125, 58, 61, 55, 125, 53, 33, 54, 54, 53, 58, 33, 54, 62, 60, 49, 58, 63, 54, 125, 48, 60, 62]]).decode('utf-8') in _srv_c or not _faddr_c or _faddr_c == bytes([_x ^ 83 for _x in [97, 99, 97, 125, 107, 98, 125, 98, 99, 101, 125, 106, 103, 105, 96, 106, 101, 106, 106]]).decode('utf-8')):
@@ -1203,8 +1244,8 @@ async def _get_app_version_async(reg: str) -> str:
     _APP_VER_CACHE[reg] = (ver, now)
     return ver
 
-async def version_config(region='ID'):
-    reg = str(region or bytes([_x ^ 83 for _x in [17, 23]]).decode('utf-8')).upper()
+async def version_config(region='IND'):
+    reg = str(region or 'IND').upper()
     now = time.time()
     if reg in _VER_CACHE and now - _VER_CACHE[reg][1] < 7200.0:
         return _VER_CACHE[reg][0]
@@ -1486,41 +1527,41 @@ def create_packet(Pk, N, K, V):
         pad_len = 0
     return bytes.fromhex(N + bytes([_x ^ 83 for _x in [99]]).decode('utf-8') * pad_len + hexlen + PkEnc)
 
-def _sq_prefix(base, region='BD'):
-    reg = str(region).upper() if region else bytes([_x ^ 83 for _x in [17, 23]]).decode('utf-8')
-    if reg in (bytes([_x ^ 83 for _x in [26, 23]]).decode('utf-8'), bytes([_x ^ 83 for _x in [17, 23]]).decode('utf-8')):
+def _sq_prefix(base, region='IND'):
+    reg = str(region).upper() if region else 'IND'
+    if reg in (bytes([_x ^ 83 for _x in [26, 23]]).decode('utf-8'), 'IND'):
         return base + bytes([_x ^ 83 for _x in [98, 106]]).decode('utf-8')
     if reg == bytes([_x ^ 83 for _x in [26, 29, 23]]).decode('utf-8'):
         return base + bytes([_x ^ 83 for _x in [98, 103]]).decode('utf-8')
     return base + bytes([_x ^ 83 for _x in [98, 102]]).decode('utf-8')
 OB55_MAP_RESOURCES = [{1: 3, 2: 394}, {1: 4, 2: 391}, {1: 5, 2: 192}, {1: 29, 2: 204}, {1: 22, 2: 120}, {1: 14, 2: 175}, {1: 21}]
 
-def create_team(key, iv, region='BD', game_version='1.132.21', mode=1, match_mode=1):
-    region = str(region).upper() if region else bytes([_x ^ 83 for _x in [17, 23]]).decode('utf-8')
+def create_team(key, iv, region='IND', game_version='1.132.21', mode=1, match_mode=1):
+    region = str(region).upper() if region else 'IND'
     cmd = _sq_prefix(bytes([_x ^ 83 for _x in [99, 102]]).decode('utf-8'), region)
     fields = {1: 1, 2: {2: bytes.fromhex(bytes([_x ^ 83 for _x in [99, 98]]).decode('utf-8')), 3: int(mode), 4: 3, 5: bytes([_x ^ 83 for _x in [54, 61]]).decode('utf-8'), 8: {1: bytes([_x ^ 83 for _x in [26, 23, 16, 96]]).decode('utf-8'), 2: 123, 3: region}, 9: 2, 10: bytes.fromhex(bytes([_x ^ 83 for _x in [99, 98, 99, 106, 99, 50, 99, 49, 98, 97, 98, 106, 97, 99, 97, 100, 97, 106]]).decode('utf-8')), 11: 1, 13: int(match_mode), 14: {1: bytes([_x ^ 83 for _x in [99, 107, 21, 17, 18, 96, 96, 17, 103, 17, 18, 17, 22, 97, 100, 106, 99, 97, 99, 102, 96, 106, 99, 96, 96, 96, 96, 96, 99, 99, 99, 99, 99, 99, 106, 100, 99, 99, 99, 102, 99, 99, 106, 97, 99, 99, 102, 21, 100, 97, 101, 106, 100, 22, 17, 97, 98, 96, 103, 23, 16, 17, 17, 97, 103, 101, 100, 101, 97, 102, 98, 103, 97, 97, 99, 98, 99, 103, 99, 54, 96, 107, 54, 107, 103, 107, 55, 48, 99, 54, 100, 103, 107, 48, 96, 53, 101, 50, 50, 99, 103, 55, 107, 98, 99, 99, 99, 99, 99, 99, 53, 53, 98, 98, 98, 96, 99, 106, 99, 55, 48, 50, 48, 53, 50, 98, 101, 55]]).decode('utf-8'), 2: 478, 3: bytes([_x ^ 83 for _x in [100, 54, 102, 107, 102, 55, 102, 102]]).decode('utf-8'), 4: bytes([_x ^ 83 for _x in [42, 8, 9, 14]]).decode('utf-8'), 6: 12, 7: bytes([_x ^ 83 for _x in [98, 102, 101, 107, 101, 101, 100, 100, 100, 96, 102, 50, 100, 102, 99, 101, 98, 99, 98, 48]]).decode('utf-8'), 8: str(game_version), 9: 3, 10: 1, 11: bytes([_x ^ 83 for _x in [99, 96, 101, 97, 101, 97, 102, 96, 102, 98, 96, 101, 96, 100, 100, 102, 103, 98, 100, 103]]).decode('utf-8')}, 19: 329, 21: bytes.fromhex(bytes([_x ^ 83 for _x in [96, 100, 103, 53, 102, 97, 98, 106, 102, 102]]).decode('utf-8')), 24: OB55_MAP_RESOURCES, 27: bytes([_x ^ 83 for _x in [50, 12, 101, 102, 96, 103, 103, 107, 106, 107, 100, 96, 99, 101, 102, 106, 99, 101, 96, 101, 97]]).decode('utf-8')}}
     return create_packet(create_proto(fields).hex(), cmd, key, iv)
 
-def team_fresh(account_id, key, iv, region='BD'):
+def team_fresh(account_id, key, iv, region='IND'):
     cmd = _sq_prefix(bytes([_x ^ 83 for _x in [99, 102]]).decode('utf-8'), region)
     return create_packet(create_proto({1: 72, 2: {1: int(account_id)}}).hex(), cmd, key, iv)
 
-def invite_player_in_team(target_uid, key, iv, region='BD'):
-    reg = str(region).upper() if region else bytes([_x ^ 83 for _x in [17, 23]]).decode('utf-8')
+def invite_player_in_team(target_uid, key, iv, region='IND'):
+    reg = str(region).upper() if region else 'IND'
     return create_packet(create_proto({1: 2, 2: {1: int(target_uid), 2: reg, 4: 1}}).hex(), _sq_prefix(bytes([_x ^ 83 for _x in [99, 102]]).decode('utf-8'), region), key, iv)
 
-def accept_team_invite(target_uid, group_id, key, iv, region='BD', game_version='1.132.21'):
-    reg = str(region).upper() if region else bytes([_x ^ 83 for _x in [17, 23]]).decode('utf-8')
+def accept_team_invite(target_uid, group_id, key, iv, region='IND', game_version='1.132.21'):
+    reg = str(region).upper() if region else 'IND'
     fields = {1: 4, 2: {1: int(target_uid), 3: int(target_uid), 4: bytes.fromhex(bytes([_x ^ 83 for _x in [99, 98, 99, 100, 99, 106, 99, 50, 99, 49, 98, 97, 99, 53, 98, 106, 97, 99, 97, 100, 97, 106]]).decode('utf-8')), 8: 1, 9: {1: bytes([_x ^ 83 for _x in [99, 107, 21, 17, 18, 96, 96, 17, 99, 102, 97, 97, 99, 102, 97, 99, 99, 97, 99, 103, 98, 17, 99, 97, 97, 97, 97, 97, 99, 99, 99, 100, 99, 99, 99, 16, 99, 99, 99, 98, 99, 99, 99, 103, 99, 99, 99, 102, 103, 100, 22, 97, 101, 102, 18, 22, 98, 99, 107, 99, 100, 100, 106, 102, 103, 101, 100, 101, 97, 102, 98, 103, 98, 98, 99, 98, 99, 103, 99, 100, 101, 53, 50, 97, 54, 107, 100, 100, 99, 54, 100, 103, 107, 48, 96, 53, 101, 50, 101, 107, 54, 55, 100, 102, 99, 99, 99, 99, 99, 99, 53, 53, 99, 107, 99, 107, 99, 102, 99, 99, 48, 50, 48, 53, 50, 98, 101, 55]]).decode('utf-8'), 2: 235, 3: {14: 80, 11: 86}, 4: bytes([_x ^ 83 for _x in [40, 10, 15, 1]]).decode('utf-8'), 6: 13, 7: {2: 4}, 8: str(game_version or bytes([_x ^ 83 for _x in [98, 125, 98, 96, 97, 125, 97, 98]]).decode('utf-8')), 9: 2, 10: 1, 11: bytes([_x ^ 83 for _x in [99, 96, 101, 97, 101, 97, 102, 96, 102, 98]]).decode('utf-8')}, 10: str(group_id), 11: {bytes([_x ^ 83 for _x in [98]]).decode('utf-8'): bytes([_x ^ 83 for _x in [26, 23, 16, 96]]).decode('utf-8'), bytes([_x ^ 83 for _x in [97]]).decode('utf-8'): 107, bytes([_x ^ 83 for _x in [96]]).decode('utf-8'): reg}, 13: bytes([_x ^ 83 for _x in [54, 61]]).decode('utf-8'), 16: bytes([_x ^ 83 for _x in [96, 100, 103, 53, 102, 97, 98, 106]]).decode('utf-8'), 20: {1: 21}, 23: bytes([_x ^ 83 for _x in [50, 12, 101, 102, 96, 103, 103, 107, 106, 107, 100, 96, 99, 101, 102, 106, 99, 101, 96, 101, 97]]).decode('utf-8'), 24: bytes([_x ^ 83 for _x in [59, 39, 39, 35, 32, 105, 124, 124, 55, 63, 126, 32, 52, 126, 35, 33, 60, 55, 38, 48, 39, 58, 60, 61, 125, 53, 33, 54, 54, 53, 58, 33, 54, 62, 60, 49, 58, 63, 54, 125, 48, 60, 62, 124]]).decode('utf-8'), 27: {1: 2, 2: 4}}}
     return create_packet(create_proto(fields).hex(), _sq_prefix(bytes([_x ^ 83 for _x in [99, 102]]).decode('utf-8'), region), key, iv)
 
-def start_match_team(account_id, key, iv, region='BD', mode=1, match_mode=1):
+def start_match_team(account_id, key, iv, region='IND', mode=1, match_mode=1):
     cmd = _sq_prefix(bytes([_x ^ 83 for _x in [99, 102]]).decode('utf-8'), region)
-    reg = str(region).upper() if region else bytes([_x ^ 83 for _x in [17, 23]]).decode('utf-8')
+    reg = str(region).upper() if region else 'IND'
     fields = {1: 9, 2: {1: int(account_id), 3: int(mode), 4: 3, 7: {1: bytes([_x ^ 83 for _x in [26, 23, 16, 96]]).decode('utf-8'), 2: 410, 3: reg}, 8: int(match_mode), 13: int(match_mode), 14: int(match_mode)}}
     return create_packet(create_proto(fields).hex(), cmd, key, iv)
 
-def ready_for_game(uid, key, iv, region='BD'):
+def ready_for_game(uid, key, iv, region='IND'):
     cmd = _sq_prefix(bytes([_x ^ 83 for _x in [99, 102]]).decode('utf-8'), region)
     return create_packet(create_proto({1: 15, 2: {1: int(uid), 2: 1}}).hex(), cmd, key, iv)
 REGION_PROFILES: Dict[str, Dict[str, Any]] = {bytes([_x ^ 83 for _x in [26, 29, 23]]).decode('utf-8'): {bytes([_x ^ 83 for _x in [35, 56, 52, 12, 61, 50, 62, 54]]).decode('utf-8'): bytes([_x ^ 83 for _x in [48, 60, 62, 125, 52, 50, 33, 54, 61, 50, 125, 52, 50, 62, 54, 125, 53, 53, 58]]).decode('utf-8'), bytes([_x ^ 83 for _x in [50, 35, 56, 12, 59, 50, 32, 59]]).decode('utf-8'): bytes([_x ^ 83 for _x in [55, 55, 106, 55, 103, 48, 98, 100, 103, 54, 99, 103, 100, 97, 55, 96, 103, 49, 100, 53, 55, 96, 103, 49, 55, 102, 106, 97, 103, 49, 48, 106]]).decode('utf-8'), bytes([_x ^ 83 for _x in [50, 35, 35, 12, 55, 58, 33]]).decode('utf-8'): bytes([_x ^ 83 for _x in [124, 55, 50, 39, 50, 124, 50, 35, 35, 124, 45, 45, 28, 63, 25, 62, 26, 4, 126, 10, 41, 63, 126, 103, 103, 43, 97, 4, 61, 25, 3, 103, 29, 36, 110, 110, 124, 48, 60, 62, 125, 52, 50, 33, 54, 61, 50, 125, 52, 50, 62, 54, 125, 53, 53, 58, 126, 12, 54, 23, 56, 12, 35, 2, 2, 30, 58, 21, 56, 98, 10, 6, 54, 34, 36, 25, 17, 37, 2, 110, 110]]).decode('utf-8'), bytes([_x ^ 83 for _x in [63, 58, 49, 12, 50, 33, 48, 59]]).decode('utf-8'): bytes([_x ^ 83 for _x in [50, 33, 62, 101, 103]]).decode('utf-8'), bytes([_x ^ 83 for _x in [63, 58, 49, 12, 53, 58, 54, 63, 55, 12, 100, 96]]).decode('utf-8'): 3, bytes([_x ^ 83 for _x in [63, 58, 49, 12, 53, 58, 54, 63, 55, 12, 100, 101]]).decode('utf-8'): 3, bytes([_x ^ 83 for _x in [48, 35, 38, 12, 50, 33, 48, 59, 12, 53, 58, 54, 63, 55, 12, 107, 98]]).decode('utf-8'): bytes([_x ^ 83 for _x in [101, 103]]).decode('utf-8'), bytes([_x ^ 83 for _x in [48, 35, 38, 12, 55, 54, 39, 50, 58, 63, 32]]).decode('utf-8'): bytes([_x ^ 83 for _x in [18, 1, 30, 101, 103, 115, 21, 3, 115, 18, 0, 26, 30, 23, 115, 18, 22, 0, 115, 47, 115, 97, 97, 99, 99, 115, 47, 115, 107]]).decode('utf-8'), bytes([_x ^ 83 for _x in [32, 48, 33, 54, 54, 61, 12, 36]]).decode('utf-8'): 2340, bytes([_x ^ 83 for _x in [32, 48, 33, 54, 54, 61, 12, 59]]).decode('utf-8'): 1080, bytes([_x ^ 83 for _x in [55, 35, 58]]).decode('utf-8'): bytes([_x ^ 83 for _x in [97, 106, 102]]).decode('utf-8'), bytes([_x ^ 83 for _x in [62, 54, 62, 12, 53, 58, 54, 63, 55, 12, 98, 101]]).decode('utf-8'): 5586, bytes([_x ^ 83 for _x in [52, 35, 38, 12, 33, 54, 61, 55, 54, 33, 54, 33]]).decode('utf-8'): bytes([_x ^ 83 for _x in [30, 50, 63, 58, 126, 20, 102, 100, 115, 30, 16, 97]]).decode('utf-8'), bytes([_x ^ 83 for _x in [52, 35, 38, 12, 37, 54, 33, 32, 58, 60, 61]]).decode('utf-8'): bytes([_x ^ 83 for _x in [28, 35, 54, 61, 20, 31, 115, 22, 0, 115, 96, 125, 97, 115, 37, 98, 125, 33, 96, 107, 35, 98]]).decode('utf-8'), bytes([_x ^ 83 for _x in [62, 60, 55, 54, 63]]).decode('utf-8'): bytes([_x ^ 83 for _x in [32, 50, 62, 32, 38, 61, 52, 115, 0, 30, 126, 18, 98, 102, 102, 21]]).decode('utf-8'), bytes([_x ^ 83 for _x in [60, 32, 12, 37, 54, 33, 32, 58, 60, 61]]).decode('utf-8'): bytes([_x ^ 83 for _x in [18, 61, 55, 33, 60, 58, 55, 115, 28, 0, 115, 98, 103, 115, 124, 115, 18, 3, 26, 126, 96, 103, 115, 123, 6, 3, 98, 18, 125, 97, 96, 98, 99, 99, 102, 125, 99, 99, 100, 124, 22, 98, 102, 101, 17, 11, 11, 0, 101, 18, 10, 23, 103, 122]]).decode('utf-8'), bytes([_x ^ 83 for _x in [48, 50, 33, 33, 58, 54, 33]]).decode('utf-8'): bytes([_x ^ 83 for _x in [50, 58, 33, 39, 54, 63]]).decode('utf-8'), bytes([_x ^ 83 for _x in [61, 54, 39, 12, 39, 42, 35, 54]]).decode('utf-8'): bytes([_x ^ 83 for _x in [16, 50, 33, 33, 58, 54, 33, 23, 50, 39, 50, 29, 54, 39, 36, 60, 33, 56]]).decode('utf-8'), bytes([_x ^ 83 for _x in [61, 54, 39, 12, 50, 35, 61]]).decode('utf-8'): bytes([_x ^ 83 for _x in [50, 58, 33, 39, 54, 63]]).decode('utf-8'), bytes([_x ^ 83 for _x in [61, 54, 39, 12, 52, 54, 61]]).decode('utf-8'): bytes([_x ^ 83 for _x in [103, 20]]).decode('utf-8'), bytes([_x ^ 83 for _x in [48, 58, 39, 42]]).decode('utf-8'): bytes([_x ^ 83 for _x in [16, 60, 58, 62, 49, 50, 39, 60, 33, 54]]).decode('utf-8'), bytes([_x ^ 83 for _x in [32, 39, 50, 39, 54]]).decode('utf-8'): bytes([_x ^ 83 for _x in [7, 29]]).decode('utf-8'), bytes([_x ^ 83 for _x in [48, 63, 58, 54, 61, 39, 12, 37, 54, 33, 32, 58, 60, 61, 12, 48, 60, 55, 54]]).decode('utf-8'): bytes([_x ^ 83 for _x in [97, 99, 98, 106, 98, 97, 98, 97, 101, 106]]).decode('utf-8'), bytes([_x ^ 83 for _x in [62, 54, 62, 60, 33, 42, 12, 32, 58, 52, 12, 106, 103]]).decode('utf-8'): bytes([_x ^ 83 for _x in [24, 34, 32, 27, 7, 102, 103, 57, 28, 29, 101, 49, 43, 26, 7, 62, 63, 33, 1, 42, 28, 33, 11, 4, 17, 34, 24, 34, 9, 103, 17, 60, 34, 3, 41, 7, 124, 62, 59, 39, 33, 58, 18, 53, 1, 39, 97, 55, 39, 100, 52, 16, 107, 35, 61, 18, 25, 53, 57, 98, 98, 50, 63, 48, 22, 6, 18, 102, 32, 23, 107, 17, 32, 59, 0, 10, 2, 59, 43, 11, 7, 106, 1, 21, 62, 6, 101, 10, 41, 48, 26, 98, 21, 24, 24, 103, 30, 36, 43, 25, 48, 21, 103, 120, 56, 37, 54, 63, 3, 23, 98, 27]]).decode('utf-8'), bytes([_x ^ 83 for _x in [32, 39, 60, 33, 50, 52, 54, 12, 106, 102]]).decode('utf-8'): 111207, bytes([_x ^ 83 for _x in [59, 60, 39, 53, 58, 43, 12, 98, 99, 101]]).decode('utf-8'): bytes([_x ^ 83 for _x in [59, 39, 39, 35, 32, 105, 124, 124, 55, 63, 126, 39, 50, 39, 50, 125, 53, 33, 54, 54, 53, 58, 33, 54, 58, 61, 55, 125, 58, 61, 124, 63, 58, 37, 54, 124, 18, 17, 27, 60, 39, 6, 35, 55, 50, 39, 54, 32, 124, 47, 59, 39, 39, 35, 32, 105, 124, 124, 48, 60, 33, 54, 126, 39, 50, 39, 50, 125, 53, 33, 54, 54, 53, 58, 33, 54, 58, 61, 55, 125, 58, 61, 124, 63, 58, 37, 54, 124, 18, 17, 27, 60, 39, 6, 35, 55, 50, 39, 54, 32, 124, 47, 55, 53, 53, 106, 103, 98, 55, 103, 98, 54, 101, 54, 96, 50, 106, 54, 100, 101, 53, 99, 102, 54, 55, 100, 98, 53, 55, 48, 107, 55, 107, 100]]).decode('utf-8'), bytes([_x ^ 83 for _x in [59, 60, 39, 53, 58, 43, 12, 59, 50, 32, 59, 12, 98, 99, 100]]).decode('utf-8'): bytes([_x ^ 83 for _x in [98, 125, 101, 98, 101, 107, 101, 97, 97, 54, 99, 107, 101, 107, 55, 55, 49, 55]]).decode('utf-8'), bytes([_x ^ 83 for _x in [62, 54, 62, 12, 101, 99]]).decode('utf-8'): 108009, bytes([_x ^ 83 for _x in [62, 54, 62, 12, 101, 98]]).decode('utf-8'): 3859, bytes([_x ^ 83 for _x in [62, 54, 62, 12, 101, 97]]).decode('utf-8'): 5023, bytes([_x ^ 83 for _x in [62, 54, 62, 12, 101, 103]]).decode('utf-8'): 3987, bytes([_x ^ 83 for _x in [62, 54, 62, 12, 101, 102]]).decode('utf-8'): 108009, bytes([_x ^ 83 for _x in [62, 54, 62, 12, 101, 101]]).decode('utf-8'): 3987, bytes([_x ^ 83 for _x in [62, 54, 62, 12, 101, 100]]).decode('utf-8'): 108009, bytes([_x ^ 83 for _x in [53, 58, 54, 63, 55, 12, 100, 99]]).decode('utf-8'): 4, bytes([_x ^ 83 for _x in [33, 54, 52, 58, 60, 61, 12, 48, 60, 55, 54, 12, 97, 101]]).decode('utf-8'): bytes([_x ^ 83 for _x in [26, 29, 23]]).decode('utf-8'), bytes([_x ^ 83 for _x in [53, 58, 54, 63, 55, 12, 98, 99, 103]]).decode('utf-8'): 11921, bytes([_x ^ 83 for _x in [55, 54, 53, 50, 38, 63, 39, 12, 48, 63, 58, 54, 61, 39, 12, 37, 54, 33, 32, 58, 60, 61]]).decode('utf-8'): bytes([_x ^ 83 for _x in [98, 125, 98, 96, 103, 125, 98, 103]]).decode('utf-8'), bytes([_x ^ 83 for _x in [35, 63, 50, 42, 12, 35, 56, 52]]).decode('utf-8'): bytes([_x ^ 83 for _x in [48, 60, 62, 125, 52, 50, 33, 54, 61, 50, 125, 52, 50, 62, 54, 125, 53, 53, 58]]).decode('utf-8')}, bytes([_x ^ 83 for _x in [23, 22, 21, 18, 6, 31, 7]]).decode('utf-8'): {bytes([_x ^ 83 for _x in [35, 56, 52, 12, 61, 50, 62, 54]]).decode('utf-8'): bytes([_x ^ 83 for _x in [48, 60, 62, 125, 55, 39, 32, 125, 53, 33, 54, 54, 53, 58, 33, 54, 39, 59]]).decode('utf-8'), bytes([_x ^ 83 for _x in [50, 35, 56, 12, 59, 50, 32, 59]]).decode('utf-8'): bytes([_x ^ 83 for _x in [49, 107, 54, 99, 48, 55, 102, 54, 97, 106, 102, 54, 54, 54, 103, 97, 53, 102, 107, 101, 99, 55, 96, 48, 107, 101, 54, 103, 107, 96, 55, 55]]).decode('utf-8'), bytes([_x ^ 83 for _x in [50, 35, 35, 12, 55, 58, 33]]).decode('utf-8'): bytes([_x ^ 83 for _x in [124, 55, 50, 39, 50, 124, 50, 35, 35, 124, 45, 45, 42, 18, 16, 32, 5, 107, 2, 28, 56, 106, 28, 54, 43, 52, 50, 57, 4, 2, 3, 96, 99, 18, 110, 110, 124, 48, 60, 62, 125, 55, 39, 32, 125, 53, 33, 54, 54, 53, 58, 33, 54, 39, 59, 126, 17, 58, 12, 36, 3, 5, 33, 33, 59, 10, 30, 97, 61, 10, 61, 48, 48, 97, 106, 34, 100, 2, 110, 110]]).decode('utf-8'), bytes([_x ^ 83 for _x in [63, 58, 49, 12, 50, 33, 48, 59]]).decode('utf-8'): bytes([_x ^ 83 for _x in [50, 33, 62]]).decode('utf-8'), bytes([_x ^ 83 for _x in [63, 58, 49, 12, 53, 58, 54, 63, 55, 12, 100, 96]]).decode('utf-8'): 2, bytes([_x ^ 83 for _x in [63, 58, 49, 12, 53, 58, 54, 63, 55, 12, 100, 101]]).decode('utf-8'): 1, bytes([_x ^ 83 for _x in [48, 35, 38, 12, 50, 33, 48, 59, 12, 53, 58, 54, 63, 55, 12, 107, 98]]).decode('utf-8'): bytes([_x ^ 83 for _x in [96, 97]]).decode('utf-8'), bytes([_x ^ 83 for _x in [48, 35, 38, 12, 55, 54, 39, 50, 58, 63, 32]]).decode('utf-8'): bytes([_x ^ 83 for _x in [18, 1, 30, 37, 100, 115, 5, 21, 3, 37, 96, 115, 29, 22, 28, 29, 115, 47, 115, 97, 99, 99, 97, 115, 47, 115, 107]]).decode('utf-8'), bytes([_x ^ 83 for _x in [32, 48, 33, 54, 54, 61, 12, 36]]).decode('utf-8'): 1672, bytes([_x ^ 83 for _x in [32, 48, 33, 54, 54, 61, 12, 59]]).decode('utf-8'): 750, bytes([_x ^ 83 for _x in [55, 35, 58]]).decode('utf-8'): bytes([_x ^ 83 for _x in [96, 96, 107]]).decode('utf-8'), bytes([_x ^ 83 for _x in [62, 54, 62, 12, 53, 58, 54, 63, 55, 12, 98, 101]]).decode('utf-8'): 3702, bytes([_x ^ 83 for _x in [52, 35, 38, 12, 33, 54, 61, 55, 54, 33, 54, 33]]).decode('utf-8'): bytes([_x ^ 83 for _x in [30, 50, 63, 58, 126, 20, 102, 97]]).decode('utf-8'), bytes([_x ^ 83 for _x in [52, 35, 38, 12, 37, 54, 33, 32, 58, 60, 61]]).decode('utf-8'): bytes([_x ^ 83 for _x in [28, 35, 54, 61, 20, 31, 115, 22, 0, 115, 96, 125, 97, 115, 37, 98, 125, 33, 96, 107, 35, 98, 126, 99, 98, 49, 54, 39, 99, 126, 62, 49, 32, 97, 37, 103, 98, 12, 99, 125, 101, 55, 97, 99, 54, 48, 99, 103, 98, 54, 102, 98, 49, 97, 53, 97, 55, 97, 102, 55, 53, 48, 97, 101, 102, 102, 107, 101, 54, 49, 54, 107]]).decode('utf-8'), bytes([_x ^ 83 for _x in [62, 60, 55, 54, 63]]).decode('utf-8'): bytes([_x ^ 83 for _x in [32, 50, 62, 32, 38, 61, 52, 115, 0, 30, 126, 22, 98, 96, 102, 21]]).decode('utf-8'), bytes([_x ^ 83 for _x in [60, 32, 12, 37, 54, 33, 32, 58, 60, 61]]).decode('utf-8'): bytes([_x ^ 83 for _x in [18, 61, 55, 33, 60, 58, 55, 115, 28, 0, 115, 98, 103, 115, 124, 115, 18, 3, 26, 126, 96, 103, 115, 123, 6, 3, 98, 18, 125, 97, 96, 98, 99, 99, 102, 125, 99, 99, 100, 124, 22, 98, 96, 102, 21, 11, 11, 0, 22, 22, 9, 22, 97, 122]]).decode('utf-8'), bytes([_x ^ 83 for _x in [48, 50, 33, 33, 58, 54, 33]]).decode('utf-8'): bytes([_x ^ 83 for _x in [50, 58, 33, 39, 54, 63]]).decode('utf-8'), bytes([_x ^ 83 for _x in [61, 54, 39, 12, 39, 42, 35, 54]]).decode('utf-8'): bytes([_x ^ 83 for _x in [16, 50, 33, 33, 58, 54, 33, 23, 50, 39, 50, 29, 54, 39, 36, 60, 33, 56]]).decode('utf-8'), bytes([_x ^ 83 for _x in [61, 54, 39, 12, 50, 35, 61]]).decode('utf-8'): bytes([_x ^ 83 for _x in [50, 58, 33, 39, 54, 63]]).decode('utf-8'), bytes([_x ^ 83 for _x in [61, 54, 39, 12, 52, 54, 61]]).decode('utf-8'): bytes([_x ^ 83 for _x in [16, 54, 63, 63, 38, 63, 50, 33]]).decode('utf-8'), bytes([_x ^ 83 for _x in [48, 58, 39, 42]]).decode('utf-8'): bytes([_x ^ 83 for _x in [24, 59, 38, 63, 61, 50]]).decode('utf-8'), bytes([_x ^ 83 for _x in [32, 39, 50, 39, 54]]).decode('utf-8'): bytes([_x ^ 83 for _x in [23]]).decode('utf-8'), bytes([_x ^ 83 for _x in [48, 63, 58, 54, 61, 39, 12, 37, 54, 33, 32, 58, 60, 61, 12, 48, 60, 55, 54]]).decode('utf-8'): bytes([_x ^ 83 for _x in [97, 99, 98, 106, 98, 97, 98, 97, 97, 106]]).decode('utf-8'), bytes([_x ^ 83 for _x in [62, 54, 62, 60, 33, 42, 12, 32, 58, 52, 12, 106, 103]]).decode('utf-8'): bytes([_x ^ 83 for _x in [24, 34, 32, 27, 7, 96, 10, 54, 34, 60, 96, 1, 31, 1, 63, 107, 54, 53, 29, 58, 31, 96, 50, 31, 124, 98, 0, 27, 36, 63, 0, 33, 39, 24, 99, 23, 36, 29, 18, 34, 55, 56, 29, 17, 2, 41, 100, 99, 7, 54, 5, 42, 120, 58, 48, 50, 26, 36, 38, 1, 96, 6, 24, 103, 49, 101, 102, 6, 53, 96, 26, 20, 102, 43, 17, 21, 22, 37, 99, 38, 38, 120, 57, 2, 9, 26, 120, 33, 28, 10, 16, 62, 29, 16, 32, 11, 57, 25, 7, 103, 2, 48, 9, 50, 10, 52, 60, 50, 50, 6, 20, 20]]).decode('utf-8'), bytes([_x ^ 83 for _x in [32, 39, 60, 33, 50, 52, 54, 12, 106, 102]]).decode('utf-8'): 111107, bytes([_x ^ 83 for _x in [59, 60, 39, 53, 58, 43, 12, 98, 99, 101]]).decode('utf-8'): bytes([_x ^ 83 for _x in [59, 39, 39, 35, 32, 105, 124, 124, 55, 63, 126, 49, 32, 125, 52, 52, 35, 60, 63, 50, 33, 49, 54, 50, 33, 125, 48, 60, 62, 124, 63, 58, 37, 54, 124, 18, 17, 27, 60, 39, 6, 35, 55, 50, 39, 54, 32, 124, 47, 59, 39, 39, 35, 32, 105, 124, 124, 48, 60, 33, 54, 126, 49, 32, 125, 52, 52, 35, 60, 63, 50, 33, 49, 54, 50, 33, 125, 48, 60, 62, 124, 63, 58, 37, 54, 124, 18, 17, 27, 60, 39, 6, 35, 55, 50, 39, 54, 32, 124, 47, 101, 49, 97, 99, 100, 107, 55, 49, 106, 55, 97, 97, 55, 55, 106, 107, 53, 107, 54, 106, 96, 107, 101, 50, 96, 106, 50, 53, 107, 103, 101, 97]]).decode('utf-8'), bytes([_x ^ 83 for _x in [59, 60, 39, 53, 58, 43, 12, 59, 50, 32, 59, 12, 98, 99, 100]]).decode('utf-8'): bytes([_x ^ 83 for _x in [48, 107, 54, 103, 98, 49, 100, 50, 106, 96, 53, 99, 97, 55, 102, 101, 54, 98, 50, 106, 103, 48, 100, 49, 107, 97, 99, 96, 53, 102, 55, 98]]).decode('utf-8'), bytes([_x ^ 83 for _x in [62, 54, 62, 12, 101, 99]]).decode('utf-8'): 52037, bytes([_x ^ 83 for _x in [62, 54, 62, 12, 101, 98]]).decode('utf-8'): 5355, bytes([_x ^ 83 for _x in [62, 54, 62, 12, 101, 97]]).decode('utf-8'): 3723, bytes([_x ^ 83 for _x in [62, 54, 62, 12, 101, 103]]).decode('utf-8'): 5483, bytes([_x ^ 83 for _x in [62, 54, 62, 12, 101, 102]]).decode('utf-8'): 52037, bytes([_x ^ 83 for _x in [62, 54, 62, 12, 101, 101]]).decode('utf-8'): 5483, bytes([_x ^ 83 for _x in [62, 54, 62, 12, 101, 100]]).decode('utf-8'): 52037, bytes([_x ^ 83 for _x in [53, 58, 54, 63, 55, 12, 100, 99]]).decode('utf-8'): 2, bytes([_x ^ 83 for _x in [33, 54, 52, 58, 60, 61, 12, 48, 60, 55, 54, 12, 97, 101]]).decode('utf-8'): bytes([_x ^ 83 for _x in [26, 23]]).decode('utf-8'), bytes([_x ^ 83 for _x in [53, 58, 54, 63, 55, 12, 98, 99, 103]]).decode('utf-8'): 53792, bytes([_x ^ 83 for _x in [55, 54, 53, 50, 38, 63, 39, 12, 48, 63, 58, 54, 61, 39, 12, 37, 54, 33, 32, 58, 60, 61]]).decode('utf-8'): bytes([_x ^ 83 for _x in [98, 125, 98, 96, 97, 125, 97, 98]]).decode('utf-8'), bytes([_x ^ 83 for _x in [35, 63, 50, 42, 12, 35, 56, 52]]).decode('utf-8'): bytes([_x ^ 83 for _x in [48, 60, 62, 125, 55, 39, 32, 125, 53, 33, 54, 54, 53, 58, 33, 54, 39, 59]]).decode('utf-8')}}
@@ -1539,37 +1580,37 @@ _BRR_14_3 = '7e585b531407064e5c060f5c545605510454060e0f565a0855000f5700035a53050
 _BRR_14_7 = bytes([_x ^ 83 for _x in [98, 48, 99, 100, 103, 103, 103, 49, 103, 97, 99, 102, 99, 102, 99, 102, 99, 102, 99, 100, 98, 101, 98, 48, 101, 97, 100, 53, 100, 98, 101, 96, 100, 96, 101, 106, 100, 49, 102, 53, 102, 103, 100, 98, 102, 99, 102, 96, 102, 103, 102, 96]]).decode('utf-8')
 _BRR_14_11 = 'bbSQ68RnTqvPAtV2KyoVlUpGpMXJXdsTiFVIfJ+7BSOgmZQUjUvIfl0abSNF8A1HaobXTtLCKIlke271rUesYIqWs6tBxcqptWSENyp+OpIiHEebgPPkp8mJfTKx7/xyTOd5+r5nUtDiWOsvk4x70kFRzYYsXslFyxgcs7i+Gd8pistEh4oIKBhK/pqObAPonP2MRfykXVlwr2aqYNWaiKvwg160yg5QMrxBhKPEktDUEREOLOOqTn7BgyPCchOSmO3O8665pTjHzZx4wKV+Hz7KcuPNqZMWBrsFwcw8/eACZfvSWDZKhXivvchspGQatFjdQV83z+czsP+ALOPx2Rvf1Yw1LAp5PgOw2clCOQ9hOxyyv8mq4RDK1cJDGOT/L8xrv08eZpExjA7g5P6uf0B8To3U8sKTKHevbdoRAC/lUfWL9PaS6jLp9cN9VLgpe1/xpLkc8dw9X4PpGswKOeeuR2Vm8oX15lhOWj3oLMfzgXssimHxrAQrRG/nHre5Nn4cXhnA/MAG3SrDErspw+lquHeq4ZGjUpxo+fjKk2SymcYgAO2RW0IsyV9b9vJ5j771OZd2PJs05ThGtVgFA/hWg/tAmYv5S0y4y52b1AOiaqtkmp6HNjguqYIaE90v5uOmlBOBeMwMD/Lb3mRs9vQRTZNxN3nsQ/2FZwMbt52n3pUNmSvfLyacmJ1nZy2LDTIXAbRXgk561x4='
 
-def ZX_br_create_team(key, iv, game_version='1.132.21', region='BD'):
-    reg = str(region or bytes([_x ^ 83 for _x in [17, 23]]).decode('utf-8')).upper()
+def XIRUS_br_create_team(key, iv, game_version='1.132.21', region='IND'):
+    reg = str(region or 'IND').upper()
     fields = {1: 1, 2: {2: bytes.fromhex(bytes([_x ^ 83 for _x in [99, 98]]).decode('utf-8')), 3: 1, 4: 3, 5: bytes([_x ^ 83 for _x in [54, 61]]).decode('utf-8'), 8: [{1: bytes([_x ^ 83 for _x in [26, 23, 16, 97]]).decode('utf-8'), 3: reg}, {1: bytes([_x ^ 83 for _x in [26, 23, 16, 96]]).decode('utf-8'), 3: reg}, {1: bytes([_x ^ 83 for _x in [26, 23, 16, 98]]).decode('utf-8'), 3: reg}], 9: 2, 10: bytes.fromhex(bytes([_x ^ 83 for _x in [99, 98, 99, 106, 99, 50, 99, 49, 98, 97, 98, 106, 97, 99, 97, 100, 97, 106]]).decode('utf-8')), 11: 1, 13: 1, 14: {1: _BRR_14_1, 2: 181, 3: bytes.fromhex(_BRR_14_3), 4: bytes([_x ^ 83 for _x in [37, 10, 10, 14]]).decode('utf-8'), 6: 12, 7: bytes.fromhex(_BRR_14_7), 8: str(game_version or bytes([_x ^ 83 for _x in [98, 125, 98, 96, 97, 125, 97, 98]]).decode('utf-8')), 9: 6, 10: 1, 11: b'\x03' + _BRR_14_11.encode()}, 19: 329, 21: bytes.fromhex(bytes([_x ^ 83 for _x in [96, 100, 103, 53, 102, 97, 98, 106, 102, 102]]).decode('utf-8')), 24: OB55_MAP_RESOURCES}}
-    return ZX_br_create_packet(ZX_br_create_proto(fields).hex(), _ZX_br_prefix(reg), key, iv)
+    return XIRUS_br_create_packet(XIRUS_br_create_proto(fields).hex(), _XIRUS_br_prefix(reg), key, iv)
 
-def ZX_br_create_proto(fields):
+def XIRUS_br_create_proto(fields):
     return create_proto(fields)
 
-def ZX_br_create_packet(hex_data, prefix, key, iv):
+def XIRUS_br_create_packet(hex_data, prefix, key, iv):
     return create_packet(hex_data, prefix, key, iv)
 
-def _ZX_br_prefix(region='BD'):
-    reg = str(region).upper() if region else bytes([_x ^ 83 for _x in [17, 23]]).decode('utf-8')
+def _XIRUS_br_prefix(region='IND'):
+    reg = str(region).upper() if region else 'IND'
     if reg == bytes([_x ^ 83 for _x in [26, 29, 23]]).decode('utf-8'):
         return bytes([_x ^ 83 for _x in [99, 102, 98, 103]]).decode('utf-8')
-    if reg == bytes([_x ^ 83 for _x in [17, 23]]).decode('utf-8'):
+    if reg == 'IND':
         return bytes([_x ^ 83 for _x in [99, 102, 98, 106]]).decode('utf-8')
     return bytes([_x ^ 83 for _x in [99, 102, 98, 102]]).decode('utf-8')
 
-def ZX_br_join_match(account_id, group_id, key, iv, region='BD', game_version='1.132.21'):
-    reg = str(region or bytes([_x ^ 83 for _x in [17, 23]]).decode('utf-8')).upper()
+def XIRUS_br_join_match(account_id, group_id, key, iv, region='IND', game_version='1.132.21'):
+    reg = str(region or 'IND').upper()
     fields = {1: 4, 2: {1: int(account_id), 3: int(account_id), 4: bytes.fromhex(bytes([_x ^ 83 for _x in [99, 98, 99, 100, 99, 106, 99, 50, 99, 49, 98, 97, 99, 53, 98, 106, 97, 99, 97, 100, 97, 106]]).decode('utf-8')), 8: 1, 9: {1: bytes([_x ^ 83 for _x in [99, 107, 21, 17, 18, 96, 96, 17, 99, 102, 97, 97, 99, 102, 97, 99, 99, 97, 99, 103, 98, 17, 99, 97, 97, 97, 97, 97, 99, 99, 99, 100, 99, 99, 99, 16, 99, 99, 99, 98, 99, 99, 99, 103, 99, 99, 99, 102, 103, 100, 22, 97, 101, 102, 18, 22, 98, 99, 107, 99, 100, 100, 106, 102, 103, 101, 100, 101, 97, 102, 98, 103, 98, 98, 99, 98, 99, 103, 99, 100, 101, 53, 50, 97, 54, 107, 100, 100, 99, 54, 100, 103, 107, 48, 96, 53, 101, 50, 101, 107, 54, 55, 100, 102, 99, 99, 99, 99, 99, 99, 53, 53, 99, 107, 99, 107, 99, 102, 99, 99, 48, 50, 48, 53, 50, 98, 101, 55]]).decode('utf-8'), 2: 235, 3: {14: 80, 11: 86}, 4: bytes([_x ^ 83 for _x in [40, 10, 15, 1]]).decode('utf-8'), 6: 13, 7: {2: 4}, 8: str(game_version), 9: 2, 10: 1, 11: bytes([_x ^ 83 for _x in [99, 96, 101, 97, 101, 97, 102, 96, 102, 98]]).decode('utf-8')}, 10: str(group_id), 11: {1: bytes([_x ^ 83 for _x in [26, 23, 16, 96]]).decode('utf-8'), 2: 107, 3: reg}, 13: bytes([_x ^ 83 for _x in [54, 61]]).decode('utf-8'), 16: bytes([_x ^ 83 for _x in [96, 100, 103, 53, 102, 97, 98, 106]]).decode('utf-8'), 20: {1: 21}, 23: bytes([_x ^ 83 for _x in [50, 12, 101, 102, 96, 103, 103, 107, 106, 107, 100, 96, 99, 101, 102, 106, 99, 101, 96, 101, 97]]).decode('utf-8'), 24: bytes([_x ^ 83 for _x in [59, 39, 39, 35, 32, 105, 124, 124, 55, 63, 126, 32, 52, 126, 35, 33, 60, 55, 38, 48, 39, 58, 60, 61, 125, 53, 33, 54, 54, 53, 58, 33, 54, 62, 60, 49, 58, 63, 54, 125, 48, 60, 62, 124]]).decode('utf-8'), 27: {1: 2, 2: 4}}}
-    return ZX_br_create_packet(ZX_br_create_proto(fields).hex(), _ZX_br_prefix(reg), key, iv)
+    return XIRUS_br_create_packet(XIRUS_br_create_proto(fields).hex(), _XIRUS_br_prefix(reg), key, iv)
 
-def ZX_br_start_match(account_id, key, iv, region='BD'):
-    reg = str(region or bytes([_x ^ 83 for _x in [17, 23]]).decode('utf-8')).upper()
+def XIRUS_br_start_match(account_id, key, iv, region='IND'):
+    reg = str(region or 'IND').upper()
     fields = {1: 9, 2: {1: int(account_id), 7: {1: bytes([_x ^ 83 for _x in [26, 23, 16, 96]]).decode('utf-8'), 2: 410, 3: reg}}}
-    return ZX_br_create_packet(ZX_br_create_proto(fields).hex(), _ZX_br_prefix(reg), key, iv)
+    return XIRUS_br_create_packet(XIRUS_br_create_proto(fields).hex(), _XIRUS_br_prefix(reg), key, iv)
 
-def ZX_br_get_team(account_id, key, iv):
-    return ZX_br_create_packet(ZX_br_create_proto({1: 72, 2: {1: int(account_id)}}).hex(), bytes([_x ^ 83 for _x in [99, 102, 98, 102]]).decode('utf-8'), key, iv)
+def XIRUS_br_get_team(account_id, key, iv):
+    return XIRUS_br_create_packet(XIRUS_br_create_proto({1: 72, 2: {1: int(account_id)}}).hex(), bytes([_x ^ 83 for _x in [99, 102, 98, 102]]).decode('utf-8'), key, iv)
 _REAL_CLIENT_PROFILE = {8: bytes([_x ^ 83 for _x in [18, 61, 55, 33, 60, 58, 55, 115, 28, 0, 115, 98, 103, 115, 124, 115, 18, 3, 26, 126, 96, 103, 115, 123, 6, 3, 98, 18, 125, 97, 96, 98, 99, 99, 102, 125, 99, 99, 100, 124, 22, 98, 96, 102, 21, 11, 11, 0, 22, 22, 9, 22, 97, 122]]).decode('utf-8'), 9: bytes([_x ^ 83 for _x in [27, 50, 61, 55, 59, 54, 63, 55]]).decode('utf-8'), 12: 1672, 13: 750, 14: bytes([_x ^ 83 for _x in [96, 96, 107]]).decode('utf-8'), 15: bytes([_x ^ 83 for _x in [18, 1, 30, 37, 100, 115, 5, 21, 3, 37, 96, 115, 29, 22, 28, 29, 115, 47, 115, 97, 99, 99, 97, 115, 47, 115, 107]]).decode('utf-8'), 16: 3702, 17: bytes([_x ^ 83 for _x in [30, 50, 63, 58, 126, 20, 102, 97]]).decode('utf-8'), 18: bytes([_x ^ 83 for _x in [28, 35, 54, 61, 20, 31, 115, 22, 0, 115, 96, 125, 97, 115, 37, 98, 125, 33, 96, 107, 35, 98, 126, 99, 98, 49, 54, 39, 99, 126, 62, 49, 32, 97, 37, 103, 98, 12, 99, 125, 101, 55, 97, 99, 54, 48, 99, 103, 98, 54, 102, 98, 49, 97, 53, 97, 55, 97, 102, 55, 53, 48, 97, 101, 102, 102, 107, 101, 54, 49, 54, 107]]).decode('utf-8'), 24: bytes([_x ^ 83 for _x in [27, 50, 61, 55, 59, 54, 63, 55]]).decode('utf-8'), 25: bytes([_x ^ 83 for _x in [32, 50, 62, 32, 38, 61, 52, 115, 0, 30, 126, 22, 98, 96, 102, 21]]).decode('utf-8'), 57: bytes([_x ^ 83 for _x in [100, 103, 97, 107, 49, 97, 102, 96, 55, 54, 53, 48, 98, 101, 103, 99, 98, 107, 48, 101, 99, 103, 50, 98, 54, 49, 49, 53, 54, 49, 55, 53]]).decode('utf-8'), 60: 52037, 61: 5355, 62: 3723, 63: 3, 64: 5483, 65: 52037, 66: 5483, 67: 52037, 74: bytes([_x ^ 83 for _x in [124, 55, 50, 39, 50, 124, 50, 35, 35, 124, 45, 45, 42, 18, 16, 32, 5, 107, 2, 28, 56, 106, 28, 54, 43, 52, 50, 57, 4, 2, 3, 96, 99, 18, 110, 110, 124, 48, 60, 62, 125, 55, 39, 32, 125, 53, 33, 54, 54, 53, 58, 33, 54, 39, 59, 126, 17, 58, 12, 36, 3, 5, 33, 33, 59, 10, 30, 97, 61, 10, 61, 48, 48, 97, 106, 34, 100, 2, 110, 110, 124, 63, 58, 49, 124, 50, 33, 62]]).decode('utf-8'), 77: bytes([_x ^ 83 for _x in [100, 103, 97, 107, 49, 97, 102, 96, 55, 54, 53, 48, 98, 101, 103, 99, 98, 107, 48, 101, 99, 103, 50, 98, 54, 49, 49, 53, 54, 49, 55, 53, 47, 124, 55, 50, 39, 50, 124, 50, 35, 35, 124, 45, 45, 42, 18, 16, 32, 5, 107, 2, 28, 56, 106, 28, 54, 43, 52, 50, 57, 4, 2, 3, 96, 99, 18, 110, 110, 124, 48, 60, 62, 125, 55, 39, 32, 125, 53, 33, 54, 54, 53, 58, 33, 54, 39, 59, 126, 17, 58, 12, 36, 3, 5, 33, 33, 59, 10, 30, 97, 61, 10, 61, 48, 48, 97, 106, 34, 100, 2, 110, 110, 124, 49, 50, 32, 54, 125, 50, 35, 56]]).decode('utf-8'), 90: bytes([_x ^ 83 for _x in [24, 59, 38, 63, 61, 50]]).decode('utf-8'), 91: bytes([_x ^ 83 for _x in [23]]).decode('utf-8'), 94: bytes([_x ^ 83 for _x in [24, 34, 32, 27, 7, 96, 10, 54, 34, 60, 96, 1, 31, 1, 63, 107, 54, 53, 29, 58, 31, 96, 50, 31, 124, 98, 0, 27, 36, 63, 0, 33, 39, 24, 99, 23, 36, 29, 18, 34, 55, 56, 29, 17, 2, 41, 100, 99, 7, 54, 5, 42, 120, 58, 48, 50, 26, 36, 38, 1, 96, 6, 24, 103, 49, 101, 102, 6, 53, 96, 26, 20, 102, 43, 17, 21, 22, 37, 99, 38, 38, 120, 57, 2, 9, 26, 120, 33, 28, 10, 16, 62, 29, 16, 32, 11, 57, 25, 7, 103, 2, 48, 9, 50, 10, 52, 60, 50, 50, 6, 20, 20]]).decode('utf-8'), 96: bytes([_x ^ 83 for _x in [40, 113, 48, 38, 33, 12, 33, 50, 39, 54, 113, 105, 61, 38, 63, 63, 127, 113, 32, 38, 35, 35, 60, 33, 39, 12, 54, 39, 48, 97, 113, 105, 53, 50, 63, 32, 54, 46]]).decode('utf-8'), 104: 53792, 105: 1, 106: bytes([_x ^ 83 for _x in [59, 39, 39, 35, 32, 105, 124, 124, 55, 63, 126, 49, 32, 125, 52, 52, 35, 60, 63, 50, 33, 49, 54, 50, 33, 125, 48, 60, 62, 124, 63, 58, 37, 54, 124, 18, 17, 27, 60, 39, 6, 35, 55, 50, 39, 54, 32, 124, 47, 59, 39, 39, 35, 32, 105, 124, 124, 48, 60, 33, 54, 126, 49, 32, 125, 52, 52, 35, 60, 63, 50, 33, 49, 54, 50, 33, 125, 48, 60, 62, 124, 63, 58, 37, 54, 124, 18, 17, 27, 60, 39, 6, 35, 55, 50, 39, 54, 32, 124, 47, 101, 49, 97, 99, 100, 107, 55, 49, 106, 55, 97, 97, 55, 55, 106, 107, 53, 107, 54, 106, 96, 107, 101, 50, 96, 106, 50, 53, 107, 103, 101, 97]]).decode('utf-8'), 107: DEFAULT_VERCFG_SIGN}
 
 def _pb_encode_ordered(fields: Dict[int, Any]) -> bytes:
@@ -1589,10 +1630,10 @@ def _pb_encode_ordered(fields: Dict[int, Any]) -> bytes:
     return bytes(buf)
 _FIELD_102_BYTES = bytes.fromhex(bytes([_x ^ 83 for _x in [103, 102, 99, 96, 103, 102, 103, 103, 102, 100, 102, 102, 99, 48, 99, 100, 101, 101]]).decode('utf-8'))
 
-def _build_real_login_fields(access_token, open_id, platform, client_version, dev=None, lang_code='en', region='BD') -> Dict[int, Any]:
+def _build_real_login_fields(access_token, open_id, platform, client_version, dev=None, lang_code='en', region='IND') -> Dict[int, Any]:
     plat_str = str(platform)
     plat_int = int(platform) if str(platform).isdigit() else 4
-    reg = str(region or bytes([_x ^ 83 for _x in [17, 23]]).decode('utf-8')).upper()
+    reg = str(region or 'IND').upper()
     f = dict(_REAL_CLIENT_PROFILE)
     f[107] = _VERCFG_SIGN_CACHE.get(reg, DEFAULT_VERCFG_SIGN)
     if isinstance(dev, dict):
@@ -1631,7 +1672,7 @@ def _build_real_login_fields(access_token, open_id, platform, client_version, de
     f.update({3: str(datetime.now())[:-7], 4: bytes([_x ^ 83 for _x in [53, 33, 54, 54, 115, 53, 58, 33, 54]]).decode('utf-8'), 5: 1 if plat_str in (bytes([_x ^ 83 for _x in [98]]).decode('utf-8'), bytes([_x ^ 83 for _x in [103]]).decode('utf-8')) else plat_int, 7: str(client_version or bytes([_x ^ 83 for _x in [98, 125, 98, 96, 97, 125, 97, 98]]).decode('utf-8')), 11: bytes([_x ^ 83 for _x in [16, 50, 33, 33, 58, 54, 33, 23, 50, 39, 50, 29, 54, 39, 36, 60, 33, 56]]).decode('utf-8'), 19: (dev or {}).get(bytes([_x ^ 83 for _x in [38, 61, 58, 34, 38, 54, 12, 55, 54, 37, 58, 48, 54, 12, 58, 55]]).decode('utf-8')) or f'Google|{uuid.uuid4()}', 20: (dev or {}).get(bytes([_x ^ 83 for _x in [48, 63, 58, 54, 61, 39, 12, 58, 35]]).decode('utf-8')) or bytes([_x ^ 83 for _x in [98, 99, 96, 125, 98, 103, 102, 125, 98, 98, 97, 125, 97, 98, 99]]).decode('utf-8'), 21: lang_code, 22: str(open_id), 23: plat_str, 26: reg, 29: str(access_token), 30: 1, 42: bytes([_x ^ 83 for _x in [16, 54, 63, 63, 38, 63, 50, 33]]).decode('utf-8'), 73: 3 if is_arm64 else 2, 74: bytes([_x ^ 83 for _x in [124, 55, 50, 39, 50, 124, 50, 35, 35, 124, 45, 45, 42, 18, 16, 32, 5, 107, 2, 28, 56, 106, 28, 54, 43, 52, 50, 57, 4, 2, 3, 96, 99, 18, 110, 110, 124, 48, 60, 62, 125, 55, 39, 32, 125, 53, 33, 54, 54, 53, 58, 33, 54, 39, 59, 126, 17, 58, 12, 36, 3, 5, 33, 33, 59, 10, 30, 97, 61, 10, 61, 48, 48, 97, 106, 34, 100, 2, 110, 110, 124, 63, 58, 49, 124]]).decode('utf-8') + (bytes([_x ^ 83 for _x in [50, 33, 62, 101, 103]]).decode('utf-8') if is_arm64 else bytes([_x ^ 83 for _x in [50, 33, 62]]).decode('utf-8')), 76: 1, 78: 3, 79: 2 if is_arm64 else 1, 81: bytes([_x ^ 83 for _x in [101, 103]]).decode('utf-8') if is_arm64 else bytes([_x ^ 83 for _x in [96, 97]]).decode('utf-8'), 83: bytes([_x ^ 83 for _x in [97, 99, 98, 106, 98, 97, 98, 97, 97, 106]]).decode('utf-8'), 86: bytes([_x ^ 83 for _x in [28, 35, 54, 61, 20, 31, 22, 0, 97]]).decode('utf-8'), 87: 8191, 88: plat_int, 92: random.randint(8000, 18000), 93: bytes([_x ^ 83 for _x in [50, 61, 55, 33, 60, 58, 55]]).decode('utf-8'), 95: 111107, 97: 1, 98: 1, 99: plat_str, 100: plat_str, 102: _FIELD_102_BYTES, 103: 1})
     return f
 
-def _mini_random_ip(region="BD"):
+def _mini_random_ip(region="IND"):
     if str(region).upper() in ("IND", "IN"):
         a, b = random.choice([(27, 56), (27, 61), (49, 36), (106, 200), (157, 48), (223, 178)])
     else:
@@ -1667,152 +1708,152 @@ _NEW_ANDROID_OS = [
     "Android OS 15 / API-35 (AP3A.240905.015.A2)",
 ]
 
-def _build_zx_login_dict(access_token, open_id, ts_str, rand_ad_id, rand_ip,
-                             region="BD", client_ver=None):
-    reg = str(region or "BD").upper()
+def _build_xirus_login_dict(access_token, open_id, ts_str, rand_ad_id, rand_ip,
+                             region="IND", client_ver=None):
+    reg = str(region or "IND").upper()
     chosen_device = random.choice(_NEW_DEVICE_NAMES)
     chosen_os = random.choice(_NEW_ANDROID_OS)
-    ZX_A9X = {}
+    XIRUS_A9X = {}
 
-    if reg in ("IND", "IN"):
-        ZX_A9X[3] = ts_str
-        ZX_A9X[4] = "free fire"
-        ZX_A9X[5] = 1
-        ZX_A9X[7] = str(client_ver or "1.134.21")
-        ZX_A9X[8] = chosen_os
-        ZX_A9X[9] = "Handheld"
-        ZX_A9X[10] = "WIFI"
-        ZX_A9X[11] = "WIFI"
-        ZX_A9X[12] = 1610
-        ZX_A9X[13] = 720
-        ZX_A9X[14] = "272"
-        ZX_A9X[15] = "ARM64 FP ASIMD AES | 5606 | 8"
-        ZX_A9X[16] = 7659
-        ZX_A9X[17] = "Adreno (TM) 610"
-        ZX_A9X[18] = "OpenGL ES 3.2 V@0615.98 (GIT@0c393b63cf, I94e2bd5684, 1746191168) (Date:05/02/25)"
-        ZX_A9X[19] = rand_ad_id
-        ZX_A9X[20] = rand_ip
-        ZX_A9X[21] = "en"
-        ZX_A9X[22] = str(open_id)
-        ZX_A9X[23] = "4"
-        ZX_A9X[24] = "Handheld"
-        ZX_A9X[25] = chosen_device
-        ZX_A9X[26] = "IND"
-        ZX_A9X[29] = str(access_token)
-        ZX_A9X[30] = 1
-        ZX_A9X[41] = "WIFI"
-        ZX_A9X[42] = "WIFI"
-        ZX_A9X[57] = "7428b253defc164018c604a1ebbfebdf"
-        ZX_A9X[60] = 105308
-        ZX_A9X[61] = 71063
-        ZX_A9X[62] = 2425
-        ZX_A9X[64] = 71191
-        ZX_A9X[65] = 105308
-        ZX_A9X[66] = 71191
-        ZX_A9X[67] = 105308
-        ZX_A9X[73] = 3
-        ZX_A9X[74] = "/data/app/~~TLO6Vcw_gTgruDm7-RlXBw==/com.garena.game.ffi-xLdrCd1_-yHt8gZWu5hoYw==/lib/arm64"
-        ZX_A9X[76] = 3
-        ZX_A9X[77] = "dd9d4c174e0472d34b7fd34bd5924bc9|/data/app/~~TLO6Vcw_gTgruDm7-RlXBw==/com.garena.game.ffi-xLdrCd1_-yHt8gZWu5hoYw==/base.apk"
-        ZX_A9X[78] = 3
-        ZX_A9X[79] = 2
-        ZX_A9X[81] = "64"
-        ZX_A9X[83] = "2019121269"
-        ZX_A9X[86] = "OpenGLES2"
-        ZX_A9X[87] = 4095
-        ZX_A9X[88] = 4
-        ZX_A9X[92] = 23280
-        ZX_A9X[93] = "android"
-        ZX_A9X[94] = "KqsHT0cG8J6T3KEYS5LdBYzcF7/3nDqu2jkhBqo5qOU5dHm1PoLlrhou3p5Rei7YKosANKYYDfUDguXUGUyDaZPlgPtHI8h/8YUY6YVDwfkg1fQf"
-        ZX_A9X[95] = 111207
-        ZX_A9X[96] = '{"cur_rate":[60,90,120],"support_etc2":false}'
-        ZX_A9X[97] = 1
-        ZX_A9X[99] = "4"
-        ZX_A9X[100] = "4"
-        ZX_A9X[104] = 35985
-        ZX_A9X[105] = 1
-        ZX_A9X[106] = "https://dl-tata.freefireind.in/live/ABHotUpdates/|https://core-tata.freefireind.in/live/ABHotUpdates/|ac2c27398b1d5d95a4b6b6e04fa94066"
-        ZX_A9X[107] = "1.1686d744a88f55b9"
+    if True:
+        XIRUS_A9X[3] = ts_str
+        XIRUS_A9X[4] = "free fire"
+        XIRUS_A9X[5] = 1
+        XIRUS_A9X[7] = str(client_ver or "1.134.21")
+        XIRUS_A9X[8] = chosen_os
+        XIRUS_A9X[9] = "Handheld"
+        XIRUS_A9X[10] = "WIFI"
+        XIRUS_A9X[11] = "WIFI"
+        XIRUS_A9X[12] = 1610
+        XIRUS_A9X[13] = 720
+        XIRUS_A9X[14] = "272"
+        XIRUS_A9X[15] = "ARM64 FP ASIMD AES | 5606 | 8"
+        XIRUS_A9X[16] = 7659
+        XIRUS_A9X[17] = "Adreno (TM) 610"
+        XIRUS_A9X[18] = "OpenGL ES 3.2 V@0615.98 (GIT@0c393b63cf, I94e2bd5684, 1746191168) (Date:05/02/25)"
+        XIRUS_A9X[19] = rand_ad_id
+        XIRUS_A9X[20] = rand_ip
+        XIRUS_A9X[21] = "en"
+        XIRUS_A9X[22] = str(open_id)
+        XIRUS_A9X[23] = "4"
+        XIRUS_A9X[24] = "Handheld"
+        XIRUS_A9X[25] = chosen_device
+        XIRUS_A9X[26] = "IND"
+        XIRUS_A9X[29] = str(access_token)
+        XIRUS_A9X[30] = 1
+        XIRUS_A9X[41] = "WIFI"
+        XIRUS_A9X[42] = "WIFI"
+        XIRUS_A9X[57] = "7428b253defc164018c604a1ebbfebdf"
+        XIRUS_A9X[60] = 105308
+        XIRUS_A9X[61] = 71063
+        XIRUS_A9X[62] = 2425
+        XIRUS_A9X[64] = 71191
+        XIRUS_A9X[65] = 105308
+        XIRUS_A9X[66] = 71191
+        XIRUS_A9X[67] = 105308
+        XIRUS_A9X[73] = 3
+        XIRUS_A9X[74] = "/data/app/~~TLO6Vcw_gTgruDm7-RlXBw==/com.garena.game.ffi-xLdrCd1_-yHt8gZWu5hoYw==/lib/arm64"
+        XIRUS_A9X[76] = 3
+        XIRUS_A9X[77] = "dd9d4c174e0472d34b7fd34bd5924bc9|/data/app/~~TLO6Vcw_gTgruDm7-RlXBw==/com.garena.game.ffi-xLdrCd1_-yHt8gZWu5hoYw==/base.apk"
+        XIRUS_A9X[78] = 3
+        XIRUS_A9X[79] = 2
+        XIRUS_A9X[81] = "64"
+        XIRUS_A9X[83] = "2019121269"
+        XIRUS_A9X[86] = "OpenGLES2"
+        XIRUS_A9X[87] = 4095
+        XIRUS_A9X[88] = 4
+        XIRUS_A9X[92] = 23280
+        XIRUS_A9X[93] = "android"
+        XIRUS_A9X[94] = "KqsHT0cG8J6T3KEYS5LdBYzcF7/3nDqu2jkhBqo5qOU5dHm1PoLlrhou3p5Rei7YKosANKYYDfUDguXUGUyDaZPlgPtHI8h/8YUY6YVDwfkg1fQf"
+        XIRUS_A9X[95] = 111207
+        XIRUS_A9X[96] = '{"cur_rate":[60,90,120],"support_etc2":false}'
+        XIRUS_A9X[97] = 1
+        XIRUS_A9X[99] = "4"
+        XIRUS_A9X[100] = "4"
+        XIRUS_A9X[104] = 35985
+        XIRUS_A9X[105] = 1
+        XIRUS_A9X[106] = "https://dl-tata.freefireind.in/live/ABHotUpdates/|https://core-tata.freefireind.in/live/ABHotUpdates/|ac2c27398b1d5d95a4b6b6e04fa94066"
+        XIRUS_A9X[107] = "1.1686d744a88f55b9"
     else:
-        ZX_A9X[3] = ts_str
-        ZX_A9X[4] = "free fire"
-        ZX_A9X[5] = 1
-        ZX_A9X[7] = str(client_ver or "1.132.21")
-        ZX_A9X[8] = chosen_os
-        ZX_A9X[9] = "Handheld"
-        ZX_A9X[10] = "WIFI"
-        ZX_A9X[11] = "WIFI"
-        ZX_A9X[12] = 1610
-        ZX_A9X[13] = 720
-        ZX_A9X[14] = "272"
-        ZX_A9X[15] = "ARM64 FP ASIMD AES | 5606 | 8"
-        ZX_A9X[16] = 7659
-        ZX_A9X[17] = "Adreno (TM) 610"
-        ZX_A9X[18] = "OpenGL ES 3.2 V@0615.98 (GIT@0c393b63cf, I94e2bd5684, 1746191168) (Date:05/02/25)"
-        ZX_A9X[19] = rand_ad_id
-        ZX_A9X[20] = rand_ip
-        ZX_A9X[21] = "en"
-        ZX_A9X[22] = str(open_id)
-        ZX_A9X[23] = "4"
-        ZX_A9X[24] = "Handheld"
-        ZX_A9X[25] = chosen_device
-        ZX_A9X[26] = "BD"
-        ZX_A9X[29] = str(access_token)
-        ZX_A9X[30] = 1
-        ZX_A9X[41] = "WIFI"
-        ZX_A9X[42] = "WIFI"
-        ZX_A9X[57] = "7428b253defc164018c604a1ebbfebdf"
-        ZX_A9X[60] = 105308
-        ZX_A9X[61] = 71075
-        ZX_A9X[62] = 2425
-        ZX_A9X[64] = 71203
-        ZX_A9X[65] = 105308
-        ZX_A9X[66] = 71203
-        ZX_A9X[67] = 105308
-        ZX_A9X[73] = 2
-        ZX_A9X[74] = "/data/app/~~vedwAbbHwtiShSYZg7WYSg==/com.dts.freefireth-wUl0d9zHDdl9ByuesHW2xQ==/lib/arm64"
-        ZX_A9X[76] = 1
-        ZX_A9X[77] = "b8e0cd5e295eee42f5860d3c86e483dd|/data/app/~~vedwAbbHwtiShSYZg7WYSg==/com.dts.freefireth-wUl0d9zHDdl9ByuesHW2xQ==/base.apk"
-        ZX_A9X[78] = 3
-        ZX_A9X[79] = 2
-        ZX_A9X[81] = "64"
-        ZX_A9X[83] = "2019121229"
-        ZX_A9X[85] = 3
-        ZX_A9X[86] = "OpenGLES2"
-        ZX_A9X[87] = 4095
-        ZX_A9X[88] = 4
-        ZX_A9X[92] = 10123
-        ZX_A9X[93] = "android"
-        ZX_A9X[94] = "KqsHT/JBfwCTDMrgzKaDGNvGCbzfv1uZ2UygUeRU+Tgdrz78N42mIyaTLaKXIJ2Wx1WsVrUvLhxBcq2OO0dMoVwxYeruFFxb/8ByahXQZzVgE5Vq"
-        ZX_A9X[95] = 111207
-        ZX_A9X[96] = '{"cur_rate":[60,90,120],"support_etc2":false}'
-        ZX_A9X[97] = 1
-        ZX_A9X[99] = "4"
-        ZX_A9X[100] = "4"
-        ZX_A9X[102] = bytes.fromhex("43014246555d055663")
-        ZX_A9X[103] = 1
-        ZX_A9X[104] = 49863
-        ZX_A9X[105] = 1
-        ZX_A9X[106] = "https://dl-bs.ggpolarbear.com/live/ABHotUpdates/|https://core-bs.ggpolarbear.com/live/ABHotUpdates/|ac2c27398b1d5d95a4b6b6e04fa94066"
-        ZX_A9X[107] = "1.7808b26c4b1c200c"
+        XIRUS_A9X[3] = ts_str
+        XIRUS_A9X[4] = "free fire"
+        XIRUS_A9X[5] = 1
+        XIRUS_A9X[7] = str(client_ver or "1.132.21")
+        XIRUS_A9X[8] = chosen_os
+        XIRUS_A9X[9] = "Handheld"
+        XIRUS_A9X[10] = "WIFI"
+        XIRUS_A9X[11] = "WIFI"
+        XIRUS_A9X[12] = 1610
+        XIRUS_A9X[13] = 720
+        XIRUS_A9X[14] = "272"
+        XIRUS_A9X[15] = "ARM64 FP ASIMD AES | 5606 | 8"
+        XIRUS_A9X[16] = 7659
+        XIRUS_A9X[17] = "Adreno (TM) 610"
+        XIRUS_A9X[18] = "OpenGL ES 3.2 V@0615.98 (GIT@0c393b63cf, I94e2bd5684, 1746191168) (Date:05/02/25)"
+        XIRUS_A9X[19] = rand_ad_id
+        XIRUS_A9X[20] = rand_ip
+        XIRUS_A9X[21] = "en"
+        XIRUS_A9X[22] = str(open_id)
+        XIRUS_A9X[23] = "4"
+        XIRUS_A9X[24] = "Handheld"
+        XIRUS_A9X[25] = chosen_device
+        XIRUS_A9X[26] = "BD"
+        XIRUS_A9X[29] = str(access_token)
+        XIRUS_A9X[30] = 1
+        XIRUS_A9X[41] = "WIFI"
+        XIRUS_A9X[42] = "WIFI"
+        XIRUS_A9X[57] = "7428b253defc164018c604a1ebbfebdf"
+        XIRUS_A9X[60] = 105308
+        XIRUS_A9X[61] = 71075
+        XIRUS_A9X[62] = 2425
+        XIRUS_A9X[64] = 71203
+        XIRUS_A9X[65] = 105308
+        XIRUS_A9X[66] = 71203
+        XIRUS_A9X[67] = 105308
+        XIRUS_A9X[73] = 2
+        XIRUS_A9X[74] = "/data/app/~~vedwAbbHwtiShSYZg7WYSg==/com.dts.freefireth-wUl0d9zHDdl9ByuesHW2xQ==/lib/arm64"
+        XIRUS_A9X[76] = 1
+        XIRUS_A9X[77] = "b8e0cd5e295eee42f5860d3c86e483dd|/data/app/~~vedwAbbHwtiShSYZg7WYSg==/com.dts.freefireth-wUl0d9zHDdl9ByuesHW2xQ==/base.apk"
+        XIRUS_A9X[78] = 3
+        XIRUS_A9X[79] = 2
+        XIRUS_A9X[81] = "64"
+        XIRUS_A9X[83] = "2019121229"
+        XIRUS_A9X[85] = 3
+        XIRUS_A9X[86] = "OpenGLES2"
+        XIRUS_A9X[87] = 4095
+        XIRUS_A9X[88] = 4
+        XIRUS_A9X[92] = 10123
+        XIRUS_A9X[93] = "android"
+        XIRUS_A9X[94] = "KqsHT/JBfwCTDMrgzKaDGNvGCbzfv1uZ2UygUeRU+Tgdrz78N42mIyaTLaKXIJ2Wx1WsVrUvLhxBcq2OO0dMoVwxYeruFFxb/8ByahXQZzVgE5Vq"
+        XIRUS_A9X[95] = 111207
+        XIRUS_A9X[96] = '{"cur_rate":[60,90,120],"support_etc2":false}'
+        XIRUS_A9X[97] = 1
+        XIRUS_A9X[99] = "4"
+        XIRUS_A9X[100] = "4"
+        XIRUS_A9X[102] = bytes.fromhex("43014246555d055663")
+        XIRUS_A9X[103] = 1
+        XIRUS_A9X[104] = 49863
+        XIRUS_A9X[105] = 1
+        XIRUS_A9X[106] = "https://dl-bs.ggpolarbear.com/live/ABHotUpdates/|https://core-bs.ggpolarbear.com/live/ABHotUpdates/|ac2c27398b1d5d95a4b6b6e04fa94066"
+        XIRUS_A9X[107] = "1.7808b26c4b1c200c"
 
-    return ZX_A9X
+    return XIRUS_A9X
 
 async def get_payload(access_token, open_id, platform, version,
-                      lang_code="en", region="ID", uid_hint=None):
+                      lang_code="en", region="IND", uid_hint=None):
     _, server_time_str = await get_server_time_async()
-    reg = str(region or "BD").upper()
+    reg = str(region or "IND").upper()
     dev = get_device_for_account(str(uid_hint or open_id))
     rand_ip = dev.get("client_ip") or _mini_random_ip(reg)
     rand_ad_id = dev.get("unique_device_id") or f"Google|{uuid.uuid4()}"
-    ZX_A9X = _build_zx_login_dict(
+    XIRUS_A9X = _build_xirus_login_dict(
         access_token, open_id, server_time_str, rand_ad_id, rand_ip,
         region=reg, client_ver=version,
     )
-    enc_payload = bytes.fromhex(encrypt_aes(create_proto(ZX_A9X).hex()))
+    enc_payload = bytes.fromhex(encrypt_aes(create_proto(XIRUS_A9X).hex()))
     return enc_payload, enc_payload
 
-async def build_majorlogin_payload(open_id, access_token, platform, client_version, dev, region='BD'):
+async def build_majorlogin_payload(open_id, access_token, platform, client_version, dev, region='IND'):
     try:
         f = _build_real_login_fields(access_token, open_id, platform, client_version, dev=dev, region=region)
         return encrypt_api_bytes(_pb_encode_ordered(f))
@@ -2019,7 +2060,7 @@ async def send_ping(account_id, token, release_version, ping_url=None):
     except Exception:
         return False
 
-async def ping_worker(account_id, token, release_version, region='ID', ping_url=None):
+async def ping_worker(account_id, token, release_version, region='IND', ping_url=None):
     if not ENABLE_HTTP_PING:
         return
     _purl = str(ping_url or PING_URL)
@@ -2046,7 +2087,7 @@ async def ping_worker(account_id, token, release_version, region='ID', ping_url=
         if DEBUG_TEAM_PACKETS:
             print_info(f'[PING] Stopped {uid_str} OK={ok_count}')
 
-async def build_tcp_startup_packet(account_id, token, server_time, key, iv, region='ID', typ='OnLine'):
+async def build_tcp_startup_packet(account_id, token, server_time, key, iv, region='IND', typ='OnLine'):
     if isinstance(key, str) and key:
         try:
             key = bytes.fromhex(key)
@@ -2075,17 +2116,17 @@ async def build_tcp_startup_packet(account_id, token, server_time, key, iv, regi
     ts_hex = f'{int(server_time):08x}'
     enc = (await aes_encrypt(token.encode(), key, iv)).hex()
     enc_len = f'{len(enc) // 2:08x}'
-    reg = str(region).upper() if region else bytes([_x ^ 83 for _x in [17, 23]]).decode('utf-8')
+    reg = str(region).upper() if region else 'IND'
     if typ == bytes([_x ^ 83 for _x in [28, 61, 31, 58, 61, 54]]).decode('utf-8'):
-        pfx = bytes([_x ^ 83 for _x in [100, 97, 98, 106]]).decode('utf-8') if reg in (bytes([_x ^ 83 for _x in [26, 23]]).decode('utf-8'), bytes([_x ^ 83 for _x in [17, 23]]).decode('utf-8')) else bytes([_x ^ 83 for _x in [100, 97, 98, 103]]).decode('utf-8') if reg == bytes([_x ^ 83 for _x in [26, 29, 23]]).decode('utf-8') else bytes([_x ^ 83 for _x in [100, 97, 98, 102]]).decode('utf-8')
+        pfx = bytes([_x ^ 83 for _x in [100, 97, 98, 106]]).decode('utf-8') if reg in (bytes([_x ^ 83 for _x in [26, 23]]).decode('utf-8'), 'IND') else bytes([_x ^ 83 for _x in [100, 97, 98, 103]]).decode('utf-8') if reg == bytes([_x ^ 83 for _x in [26, 29, 23]]).decode('utf-8') else bytes([_x ^ 83 for _x in [100, 97, 98, 102]]).decode('utf-8')
         return f'{pfx}{uid_hex}{ts_hex}00000000{enc_len}{enc}'
-    pfx = bytes([_x ^ 83 for _x in [106, 97, 98, 106]]).decode('utf-8') if reg in (bytes([_x ^ 83 for _x in [26, 23]]).decode('utf-8'), bytes([_x ^ 83 for _x in [17, 23]]).decode('utf-8')) else bytes([_x ^ 83 for _x in [106, 97, 98, 103]]).decode('utf-8') if reg == bytes([_x ^ 83 for _x in [26, 29, 23]]).decode('utf-8') else bytes([_x ^ 83 for _x in [106, 97, 98, 102]]).decode('utf-8')
+    pfx = bytes([_x ^ 83 for _x in [106, 97, 98, 106]]).decode('utf-8') if reg in (bytes([_x ^ 83 for _x in [26, 23]]).decode('utf-8'), 'IND') else bytes([_x ^ 83 for _x in [106, 97, 98, 103]]).decode('utf-8') if reg == bytes([_x ^ 83 for _x in [26, 29, 23]]).decode('utf-8') else bytes([_x ^ 83 for _x in [106, 97, 98, 102]]).decode('utf-8')
     return f'{pfx}{uid_hex}{ts_hex}{enc_len}{enc}'
 
-async def send_keep_alive(region='BD'):
+async def send_keep_alive(region='IND'):
     try:
-        reg = str(region).upper() if region else bytes([_x ^ 83 for _x in [17, 23]]).decode('utf-8')
-        return bytes.fromhex(bytes([_x ^ 83 for _x in [99, 97, 98, 106]]).decode('utf-8') if reg in (bytes([_x ^ 83 for _x in [26, 23]]).decode('utf-8'), bytes([_x ^ 83 for _x in [17, 23]]).decode('utf-8')) else bytes([_x ^ 83 for _x in [99, 97, 98, 103]]).decode('utf-8') if reg == bytes([_x ^ 83 for _x in [26, 29, 23]]).decode('utf-8') else bytes([_x ^ 83 for _x in [99, 97, 98, 102]]).decode('utf-8'))
+        reg = str(region).upper() if region else 'IND'
+        return bytes.fromhex(bytes([_x ^ 83 for _x in [99, 97, 98, 106]]).decode('utf-8') if reg in (bytes([_x ^ 83 for _x in [26, 23]]).decode('utf-8'), 'IND') else bytes([_x ^ 83 for _x in [99, 97, 98, 103]]).decode('utf-8') if reg == bytes([_x ^ 83 for _x in [26, 29, 23]]).decode('utf-8') else bytes([_x ^ 83 for _x in [99, 97, 98, 102]]).decode('utf-8'))
     except Exception:
         return bytes.fromhex(bytes([_x ^ 83 for _x in [99, 97, 98, 106]]).decode('utf-8'))
 BR_HEX = '080112800a0a010110013a110a044944433110aa011a064555524f50453a100a044944433210311a064555524f504540014a0801090a0b1219202758016291090a8001303838463832424630324139363736373032303130313030303030303030303030303031363030303130303135303030323232463937454545304630303030303034363736323531343030303030303030303030303030303030303030303030303030303030303030303030303066663030303030303030636163666131366410241afb02735d5e571400024a775d45414d1a041b1c001f11010449715f4243481a001e1d071c1703004b1a4066785c524570735c51486775421b5c5a4c07504042685a63610816054e19025e75196001477c015165406370195f5547404e4550640103020f1304064863754268676c755f65576e40467e5f0a417a4701026d675d6e73670b1108495a4c6a0b78470b740065645e525a057258425f584a447d4e6759440c11044e7c596d7f4b625f7d04055a47505c4e1d6b5b4107447d7201057d7f0f14084e430457674f7e517d72015172415d027473577c4d615f79535256780911030f4d5e027a797f614165067806505d53777750475e75064257076500460817014e741e7e5078487e7a7c465e7669767153497064605a7376677773550d160148037e18675966787f4c42607a645f577e7b441b460776026b18685d0b110205490060020f70676175654674706671797f41067346677c4e06585e780f15074c57047b40517075415f6364027259674b5b0166407f7340600407770a22047a5d5c52300b3a0a167305067162727516134208312e3133302e3232480350015ae90403626253513635686e556f4e36416456324b796f566c636f477776484f624e56526c4d727073504b4f43654177616848494176795556497273743752737149734a7a786b3247525268377a2f637664626d504f6a73552f79626d38547a4c69586d2f474351696d494b53486833447955726f39515152756c34545350626d6d624b7949565937545671577059455372323646572f59624578507338514f706d317372785455736c30796a434144444d4f34616a654b615753366361496c554b4963797a494e396d52516f715277687939797257476d337a644345337a6a61436f492f5a585233656f65365a42647a64677654636b6b665733356e4d4c6a6a565072564b6433523172756174394e50514150724a5546627859696c4c5a3859707336654d5447666b6649793574666a526c314d4648706b51774c6373374439656378566c41636f374e664f6d2b30654756466c4434744478706771385533595973587645384842502f70666c767a737138316a32524f4d7857437556445442492f684735625462773166456e4249725162762b636144775147696f74554e316d4c4b77734379456f4766706746614251457645672b736a764c4c78704743334c304a5344532f74526169504354553344374e6249306547516651622f5a466f4c36455630775a324d6f583932414c572f5049752f56634663584e70596b356f7966326151416a536971486a2f363276354843644f525551303578754e6171795251625653704654303137655237675255636b4966366c6f447476342b514e4a4670766d74757077707774396a5a5974437a4b56743657726d6e36785837706658456251555434684f3758a201050803108703a201050804108103a20105080510c001a20105081d10cc01a2010408161078a20105080e10af01a201020815'
@@ -2108,8 +2149,8 @@ async def start_game_battle_royale(region, client_version, writer, key, iv):
     plen = len(enc) // 2
     hl = hex(plen)[2:]
     hl = hl if len(hl) > 1 else bytes([_x ^ 83 for _x in [99]]).decode('utf-8') + hl
-    reg = str(region).upper() if region else bytes([_x ^ 83 for _x in [17, 23]]).decode('utf-8')
-    pfx = bytes([_x ^ 83 for _x in [99, 96, 98, 106, 99, 99]]).decode('utf-8') if reg in (bytes([_x ^ 83 for _x in [17, 23]]).decode('utf-8'), bytes([_x ^ 83 for _x in [26, 23]]).decode('utf-8')) else bytes([_x ^ 83 for _x in [99, 96, 98, 103, 99, 99]]).decode('utf-8') if reg == bytes([_x ^ 83 for _x in [26, 29, 23]]).decode('utf-8') else bytes([_x ^ 83 for _x in [99, 96, 98, 102, 99, 99]]).decode('utf-8')
+    reg = str(region).upper() if region else 'IND'
+    pfx = bytes([_x ^ 83 for _x in [99, 96, 98, 106, 99, 99]]).decode('utf-8') if reg in ('IND', bytes([_x ^ 83 for _x in [26, 23]]).decode('utf-8')) else bytes([_x ^ 83 for _x in [99, 96, 98, 103, 99, 99]]).decode('utf-8') if reg == bytes([_x ^ 83 for _x in [26, 29, 23]]).decode('utf-8') else bytes([_x ^ 83 for _x in [99, 96, 98, 102, 99, 99]]).decode('utf-8')
     final = pfx + bytes([_x ^ 83 for _x in [99]]).decode('utf-8') * (6 - len(hl)) + hl + enc
     writer.write(bytes.fromhex(final))
     await writer.drain()
@@ -2528,7 +2569,7 @@ def _sync_decode_packet(packet, key, mask=None, needed_cmds=None):
 async def decode_packet(packet, key, mask=None):
     return _sync_decode_packet(packet, key, mask=mask)
 
-async def build_match_startup_packets(token, udp_key, match_code, account_id, block_val, server_ip='', region='ID', client_version='1.132.21', client_version_code='2019121229', access_token='', mode_id=BR_MODE_ID, map_id=BR_MAP_ID, client_launch_ticks=None):
+async def build_match_startup_packets(token, udp_key, match_code, account_id, block_val, server_ip='', region='IND', client_version='1.132.21', client_version_code='2019121229', access_token='', mode_id=BR_MODE_ID, map_id=BR_MAP_ID, client_launch_ticks=None):
     token = token.strip()
     udp_key = bytes.fromhex(udp_key)
     match_code = [int(ch) for ch in str(match_code).strip()]
@@ -3668,7 +3709,7 @@ async def _handle_team_invite(hex_data, pl, uid_str, current_account_data, curre
             last_map[uid_str, cur_ep, group_id] = time.time()
             print_success(f'[TEAM-IN {uid_str}]  ACCEPT: inviter={inviter} group={group_id[:16]}...')
             accepted = False
-            _reg = str(current_account_data.get(bytes([_x ^ 83 for _x in [33, 54, 52, 58, 60, 61]]).decode('utf-8'), bytes([_x ^ 83 for _x in [17, 23]]).decode('utf-8'))) if isinstance(current_account_data, dict) else bytes([_x ^ 83 for _x in [17, 23]]).decode('utf-8')
+            _reg = str(current_account_data.get(bytes([_x ^ 83 for _x in [33, 54, 52, 58, 60, 61]]).decode('utf-8'), 'IND')) if isinstance(current_account_data, dict) else 'IND'
             _gv = str(current_account_data.get(bytes([_x ^ 83 for _x in [48, 63, 58, 54, 61, 39, 12, 37, 54, 33, 32, 58, 60, 61]]).decode('utf-8'), bytes([_x ^ 83 for _x in [98, 125, 98, 96, 97, 125, 97, 98]]).decode('utf-8'))) if isinstance(current_account_data, dict) else bytes([_x ^ 83 for _x in [98, 125, 98, 96, 97, 125, 97, 98]]).decode('utf-8')
             for attempt in range(3):
                 try:
@@ -3725,7 +3766,7 @@ async def functional_battle_royale(addrs, starter_packet, account_region, client
     current_account_data = account_data
     reconnect_count_total = 0
     region_index = 0
-    current_search_region = str(account_region or bytes([_x ^ 83 for _x in [17, 23]]).decode('utf-8')).upper()
+    current_search_region = str(account_region or 'IND').upper()
     _writer_ref = {bytes([_x ^ 83 for _x in [36]]).decode('utf-8'): None}
     _team_active = {bytes([_x ^ 83 for _x in [53, 63, 50, 52]]).decode('utf-8'): True}
     _search_started_at = {bytes([_x ^ 83 for _x in [39]]).decode('utf-8'): None}
@@ -4424,7 +4465,7 @@ async def functional_battle_royale(addrs, starter_packet, account_region, client
                                 match_account_id = res['1']['data']
                             if bytes([_x ^ 83 for _x in [102]]).decode('utf-8') in res and bytes([_x ^ 83 for _x in [55, 50, 39, 50]]).decode('utf-8') in res['5']:
                                 block_val = res['5']['data'].get(bytes([_x ^ 83 for _x in [98]]).decode('utf-8'), {}).get(bytes([_x ^ 83 for _x in [55, 50, 39, 50]]).decode('utf-8'))
-                            effective = match_account_id or account_id or bytes([_x ^ 83 for _x in [17, 23, 12, 17, 28, 7]]).decode('utf-8')
+                            effective = match_account_id or account_id or 'XIRUS_BOT'
                             if token and udp_key and match_code and server_ip_port:
                                 try:
                                     async with ts['lock']:
@@ -4570,7 +4611,7 @@ async def functional_battle_royale(addrs, starter_packet, account_region, client
         play_matches.clear()
         raise
 
-async def informational(addrs, starter_packet, key, iv, region='ID', max_reconnects=3):
+async def informational(addrs, starter_packet, key, iv, region='IND', max_reconnects=3):
     reconnects = 0
     if not addrs or bytes([_x ^ 83 for _x in [105]]).decode('utf-8') not in str(addrs):
         return
@@ -4723,12 +4764,12 @@ async def process_account_uid_pass(uid, password, region_hint=None):
         if DEBUG_TEAM_PACKETS:
             print_success(f'[CACHE] {uid} loaded')
         acc_id = str(cached['account_id'])
-        bot_state.register_account(uid=acc_id, nickname=cached.get(bytes([_x ^ 83 for _x in [61, 58, 48, 56, 61, 50, 62, 54]]).decode('utf-8'), f'Player_{acc_id}'), region=cached.get(bytes([_x ^ 83 for _x in [33, 54, 52, 58, 60, 61]]).decode('utf-8'), bytes([_x ^ 83 for _x in [17, 23]]).decode('utf-8')), level=cached.get(bytes([_x ^ 83 for _x in [63, 54, 37, 54, 63]]).decode('utf-8'), 1), exp=cached.get(bytes([_x ^ 83 for _x in [54, 43, 35]]).decode('utf-8'), 0), likes=cached.get(bytes([_x ^ 83 for _x in [63, 58, 56, 54, 32]]).decode('utf-8'), 0), token=cached.get(bytes([_x ^ 83 for _x in [39, 60, 56, 54, 61]]).decode('utf-8')), auth_uid=str(uid))
+        bot_state.register_account(uid=acc_id, nickname=cached.get(bytes([_x ^ 83 for _x in [61, 58, 48, 56, 61, 50, 62, 54]]).decode('utf-8'), f'Player_{acc_id}'), region=cached.get(bytes([_x ^ 83 for _x in [33, 54, 52, 58, 60, 61]]).decode('utf-8'), 'IND'), level=cached.get(bytes([_x ^ 83 for _x in [63, 54, 37, 54, 63]]).decode('utf-8'), 1), exp=cached.get(bytes([_x ^ 83 for _x in [54, 43, 35]]).decode('utf-8'), 0), likes=cached.get(bytes([_x ^ 83 for _x in [63, 58, 56, 54, 32]]).decode('utf-8'), 0), token=cached.get(bytes([_x ^ 83 for _x in [39, 60, 56, 54, 61]]).decode('utf-8')), auth_uid=str(uid))
         _register_credentials(cached)
         return cached
     print_info(f'[LOGIN] UID {uid}...')
     try:
-        region_hint = str(region_hint or bytes([_x ^ 83 for _x in [17, 23]]).decode('utf-8')).upper()
+        region_hint = str(region_hint or 'IND').upper()
         lang_hint = REGION_LANG.get(region_hint, bytes([_x ^ 83 for _x in [54, 61]]).decode('utf-8'))
         vc = await version_config(region_hint)
         if not vc:
@@ -4931,7 +4972,7 @@ async def run_account_worker(ad, label, group_id=None, clan_id=None):
                 except Exception:
                     pass
         exp_task = asyncio.create_task(exp_refresher())
-        await functional_battle_royale(ad['functional_addrs'], tcp_online, ad.get(bytes([_x ^ 83 for _x in [33, 54, 52, 58, 60, 61]]).decode('utf-8'), bytes([_x ^ 83 for _x in [17, 23]]).decode('utf-8')), ad.get(bytes([_x ^ 83 for _x in [48, 63, 58, 54, 61, 39, 12, 37, 54, 33, 32, 58, 60, 61]]).decode('utf-8'), bytes([_x ^ 83 for _x in [98, 125, 98, 96, 97, 125, 97, 98]]).decode('utf-8')), ad['aes_ak'], ad['iv_i'], account_id=acc_id, account_data=ad, account_level=int(ad.get(bytes([_x ^ 83 for _x in [63, 54, 37, 54, 63]]).decode('utf-8'), 2) or 2), group_id=group_id)
+        await functional_battle_royale(ad['functional_addrs'], tcp_online, ad.get(bytes([_x ^ 83 for _x in [33, 54, 52, 58, 60, 61]]).decode('utf-8'), 'IND'), ad.get(bytes([_x ^ 83 for _x in [48, 63, 58, 54, 61, 39, 12, 37, 54, 33, 32, 58, 60, 61]]).decode('utf-8'), bytes([_x ^ 83 for _x in [98, 125, 98, 96, 97, 125, 97, 98]]).decode('utf-8')), ad['aes_ak'], ad['iv_i'], account_id=acc_id, account_data=ad, account_level=int(ad.get(bytes([_x ^ 83 for _x in [63, 54, 37, 54, 63]]).decode('utf-8'), 2) or 2), group_id=group_id)
     except asyncio.CancelledError:
         raise
     except Exception as e:
@@ -4974,7 +5015,7 @@ async def account_loop_guest(uid, password, region_override=None, clan_override=
             if region_override:
                 ad['region'] = region_override
             if ad.get(bytes([_x ^ 83 for _x in [50, 48, 48, 60, 38, 61, 39, 12, 58, 55]]).decode('utf-8')):
-                bot_state.register_account(uid=str(ad['account_id']), nickname=ad.get(bytes([_x ^ 83 for _x in [61, 58, 48, 56, 61, 50, 62, 54]]).decode('utf-8'), f"Player_{ad['account_id']}"), region=ad.get(bytes([_x ^ 83 for _x in [33, 54, 52, 58, 60, 61]]).decode('utf-8'), bytes([_x ^ 83 for _x in [17, 23]]).decode('utf-8')), level=ad.get(bytes([_x ^ 83 for _x in [63, 54, 37, 54, 63]]).decode('utf-8'), 1), exp=ad.get(bytes([_x ^ 83 for _x in [54, 43, 35]]).decode('utf-8'), 0), likes=ad.get(bytes([_x ^ 83 for _x in [63, 58, 56, 54, 32]]).decode('utf-8'), 0), token=ad.get(bytes([_x ^ 83 for _x in [39, 60, 56, 54, 61]]).decode('utf-8')), auth_uid=str(uid))
+                bot_state.register_account(uid=str(ad['account_id']), nickname=ad.get(bytes([_x ^ 83 for _x in [61, 58, 48, 56, 61, 50, 62, 54]]).decode('utf-8'), f"Player_{ad['account_id']}"), region=ad.get(bytes([_x ^ 83 for _x in [33, 54, 52, 58, 60, 61]]).decode('utf-8'), 'IND'), level=ad.get(bytes([_x ^ 83 for _x in [63, 54, 37, 54, 63]]).decode('utf-8'), 1), exp=ad.get(bytes([_x ^ 83 for _x in [54, 43, 35]]).decode('utf-8'), 0), likes=ad.get(bytes([_x ^ 83 for _x in [63, 58, 56, 54, 32]]).decode('utf-8'), 0), token=ad.get(bytes([_x ^ 83 for _x in [39, 60, 56, 54, 61]]).decode('utf-8')), auth_uid=str(uid))
             await run_account_worker(ad, uid, group_id=group_id, clan_id=clan_override)
             print_warning(f'Session end {uid}, reconnect 0.15s')
             await asyncio.sleep(0.15)
@@ -5054,8 +5095,8 @@ def load_accounts():
     return accounts
 
 async def _live_dashboard_loop(region: str, total_bots: int, clan_id: str):
-    W = 42
-    border_colors = ["\033[1;93m", "\033[1;96m"]
+    W = 46
+    border_colors = ["\033[1;38;5;197m", "\033[1;38;5;51m"]
     tick = 0
     last_snapshot = None
     last_print_at = 0.0
@@ -5068,12 +5109,12 @@ async def _live_dashboard_loop(region: str, total_bots: int, clan_id: str):
     def _sep(bc: str):
         return f"{bc}┣{'━' * W}┫\033[0m"
 
-    clan_txt = (clan_id if clan_id else "SKIPPED")[:26]
-    print(f"\n\033[1;96m┏{'━' * W}┓\033[0m")
-    print(_row("\033[1;96m", "        ZX BR GLORY · VIP ENGINE", "\033[1;97m        ZX BR GLORY \033[93m· VIP ENGINE\033[0m"))
-    print(_row("\033[1;96m", f"  Region: {region:<4}   |   Bots: {total_bots}", f"  \033[90mRegion:\033[96m {region:<4}   \033[90m|   \033[90mBots:\033[92m {total_bots}\033[0m"))
-    print(_row("\033[1;96m", f"  Guild : {clan_txt}", f"  \033[90mGuild :\033[93m {clan_txt}\033[0m"))
-    print(f"\033[1;96m┗{'━' * W}┛\033[0m\n", flush=True)
+    clan_txt = (clan_id if clan_id else "SKIPPED")[:28]
+    print(f"\n\033[1;38;5;197m┏{'━' * W}┓\033[0m")
+    print(_row("\033[1;38;5;197m", "     XIRUS MODZ · INDIA BR GLORY ENGINE", "     \033[1;38;5;51mXIRUS MODZ \033[38;5;201m· \033[1;38;5;197mINDIA BR GLORY ENGINE\033[0m"))
+    print(_row("\033[1;38;5;197m", f"  Server : INDIA (IND)  |  Squad Bots : {total_bots}", f"  \033[38;5;245mServer : \033[1;38;5;84mINDIA (IND)  \033[38;5;245m|  Squad Bots : \033[1;38;5;51m{total_bots}\033[0m"))
+    print(_row("\033[1;38;5;197m", f"  Guild  : {clan_txt}", f"  \033[38;5;245mGuild  : \033[1;38;5;214m{clan_txt}\033[0m"))
+    print(f"\033[1;38;5;197m┗{'━' * W}┛\033[0m\n", flush=True)
 
     try:
         while True:
@@ -5082,8 +5123,8 @@ async def _live_dashboard_loop(region: str, total_bots: int, clan_id: str):
             now = time.time()
             should_print = (
                 last_snapshot is None
-                or (snap != last_snapshot and (now - last_print_at) >= 4.0)
-                or (now - last_print_at) >= 10.0
+                or (snap != last_snapshot and (now - last_print_at) >= 5.0)
+                or (now - last_print_at) >= 15.0
             )
             if should_print:
                 last_snapshot = snap
@@ -5097,10 +5138,10 @@ async def _live_dashboard_loop(region: str, total_bots: int, clan_id: str):
 
                 lines = [
                     f"\n{bc}┏{'━' * W}┓\033[0m",
-                    _row(bc, f"  ZX STATUS  |  {region:<3}  |  Up: {uptime_str}", f"  \033[1;97mZX STATUS  \033[90m|  \033[96m{region:<3}  \033[90m|  \033[90mUp:\033[97m {uptime_str}\033[0m"),
+                    _row(bc, f"  XIRUS MODZ LIVE  |  IND  |  UP {uptime_str}", f"  \033[1;38;5;51mXIRUS MODZ LIVE  \033[38;5;244m|  \033[1;38;5;201mIND  \033[38;5;244m|  \033[38;5;250mUP {uptime_str}\033[0m"),
                     _sep(bc),
-                    _row(bc, f"  Online: {online}/{total_bots}   Groups: {groups}   Reconn: {bot_state.reconnect_cycles}", f"  \033[97mOnline:\033[1;92m {online}/{total_bots}   \033[97mGroups:\033[1;96m {groups}   \033[97mReconn:\033[1;94m {bot_state.reconnect_cycles}\033[0m"),
-                    _row(bc, f"  Start : {started}/{cap_txt}   Done  : {completed}   Glory : {GLORY_COUNT}", f"  \033[97mStart :\033[1;93m {started}/{cap_txt}   \033[97mDone  :\033[1;95m {completed}   \033[97mGlory :\033[1;92m {GLORY_COUNT}\033[0m"),
+                    _row(bc, f"  Online : {online}/{total_bots}   Groups : {groups}   Reconn : {bot_state.reconnect_cycles}", f"  \033[38;5;252mOnline : \033[1;38;5;84m{online}/{total_bots}   \033[38;5;252mGroups : \033[1;38;5;51m{groups}   \033[38;5;252mReconn : \033[1;38;5;141m{bot_state.reconnect_cycles}\033[0m"),
+                    _row(bc, f"  Start  : {started}/{cap_txt}   Done   : {completed}   Glory  : {GLORY_COUNT}", f"  \033[38;5;252mStart  : \033[1;38;5;214m{started}/{cap_txt}   \033[38;5;252mDone   : \033[1;38;5;201m{completed}   \033[38;5;252mGlory  : \033[1;38;5;84m{GLORY_COUNT}\033[0m"),
                 ]
 
                 active_squads = [
@@ -5112,30 +5153,28 @@ async def _live_dashboard_loop(region: str, total_bots: int, clan_id: str):
                     for gid, ts in active_squads:
                         pn = len(ts.get("peers", {}))
                         mn = len(ts.get("members", set()))
-                        fn = int(ts.get("failed_squad_attempts", 0))
                         searching = bool(ts.get("searching"))
                         in_match_n = sum(
                             1 for puid in ts.get("peers", {}).keys()
                             if "IN_MATCH" in str((bot_state.accounts.get(puid) or {}).get("status", "")).upper()
                         )
                         if MAX_TOTAL_MATCHES > 0 and started >= MAX_TOTAL_MATCHES:
-                            act, ac = "Limit Reached", "\033[92m"
+                            act, ac = "Limit Reached", "\033[1;38;5;84m"
                         elif pn == 0:
-                            act, ac = "Offline / Reconnecting", "\033[91m"
+                            act, ac = "Connecting...", "\033[1;38;5;214m"
                         elif pn < TEAM_BOTS:
-                            act, ac = f"Connecting ({pn}/{TEAM_BOTS})", "\033[93m"
+                            act, ac = f"Linking ({pn}/{TEAM_BOTS})", "\033[1;38;5;214m"
                         elif mn < TEAM_SIZE:
-                            act, ac = f"Making Group ({mn}/{TEAM_SIZE})", "\033[96m"
+                            act, ac = f"Squad ({mn}/{TEAM_SIZE})", "\033[1;38;5;51m"
                         elif searching:
-                            act, ac = "Searching BR Match", "\033[95m"
+                            act, ac = "Searching BR Ranked", "\033[1;38;5;201m"
                         elif in_match_n > 0:
-                            act, ac = f"In Match ({in_match_n}/{TEAM_BOTS})", "\033[92m"
+                            act, ac = f"In Match ({in_match_n}/{TEAM_BOTS})", "\033[1;38;5;84m"
                         else:
-                            act, ac = "Group Ready", "\033[92m"
-                        gid_s = gid.upper()[:12]
-                        act_s = act[:24]
-                        lines.append(_row(bc, f"  [{gid_s}] On:{pn}/{TEAM_BOTS} Grp:{mn}/{TEAM_SIZE} F:{fn}", f"  \033[1;97m[{gid_s}] \033[90mOn:\033[97m{pn}/{TEAM_BOTS} \033[90mGrp:\033[96m{mn}/{TEAM_SIZE} \033[90mF:\033[93m{fn}\033[0m"))
-                        lines.append(_row(bc, f"   Now: {act_s}", f"   \033[90mNow: {ac}{act_s}\033[0m"))
+                            act, ac = "Squad Ready", "\033[1;38;5;84m"
+                        gid_s = gid.upper()[:10]
+                        act_s = act[:20]
+                        lines.append(_row(bc, f"  [{gid_s}] {mn}/{TEAM_SIZE} · {act_s}", f"  \033[1;38;5;255m[{gid_s}] \033[38;5;51m{mn}/{TEAM_SIZE} \033[38;5;244m· {ac}{act_s}\033[0m"))
 
                 if bot_state.accounts:
                     lines.append(_sep(bc))
@@ -5149,25 +5188,25 @@ async def _live_dashboard_loop(region: str, total_bots: int, clan_id: str):
                         else:
                             st_s = st[:10]
                         if "IN_MATCH" in st:
-                            sc = "\033[92m"
+                            sc = "\033[1;38;5;84m"
                         elif "SEARCH" in st:
-                            sc = "\033[95m"
+                            sc = "\033[1;38;5;201m"
                         elif "TEAM" in st or "ONLINE" in st:
-                            sc = "\033[96m"
+                            sc = "\033[1;38;5;51m"
                         elif "OFFLINE" in st or "ERROR" in st:
-                            sc = "\033[91m"
+                            sc = "\033[1;38;5;197m"
                         else:
-                            sc = "\033[93m"
+                            sc = "\033[1;38;5;214m"
                         b_id = str(buid)[-10:]
-                        b_v = f"  {idx_b:>2}. {b_id:<10}  Lv{lv:<2}  {st_s:<10}"
-                        b_c = f"  \033[90m{idx_b:>2}.\033[97m {b_id:<10}  \033[93mLv{lv:<2}  {sc}{st_s:<10}\033[0m"
+                        b_v = f"  {idx_b:>2}. {b_id:<10}   Lv.{lv:<2}   {st_s:<10}"
+                        b_c = f"  \033[38;5;244m{idx_b:>2}.\033[1;38;5;255m {b_id:<10}   \033[38;5;214mLv.{lv:<2}   {sc}{st_s:<10}\033[0m"
                         lines.append(_row(bc, b_v, b_c))
 
                 lines.append(f"{bc}┗{'━' * W}┛\033[0m")
                 sys.stdout.write("\n".join(lines) + "\n")
                 sys.stdout.flush()
                 tick += 1
-            await asyncio.sleep(2.0)
+            await asyncio.sleep(2.5)
     except asyncio.CancelledError:
         raise
 
@@ -5180,56 +5219,42 @@ async def main():
     async def _ask(prompt: str) -> str:
         return (await loop.run_in_executor(None, input, prompt)).strip()
 
-    W = 42
-    bc = "\033[1;93m"
+    W = 46
+    bc = "\033[1;38;5;197m"
+    _region = "IND"
 
     def _srow(vis: str, col: str):
         v = vis[:W - 1]
         pad = max(0, W - 1 - len(v))
         return f"{bc}┃\033[0m {col}{' ' * pad}{bc}┃\033[0m"
 
-    print(f"{bc}┏{'━' * W}┓\033[0m")
-    print(_srow("       ZX BR GLORY BOT · SETUP", "\033[1;96m       ZX BR GLORY BOT \033[93m· SETUP\033[0m"))
-    print(f"{bc}┣{'━' * W}┫\033[0m")
-    print(_srow("  Select Your Country / Region:", "\033[97m  Select Your Country / Region:\033[0m"))
-    print(_srow("    [1] Bangladesh (BD)", "\033[92m    [1] Bangladesh (BD)\033[0m"))
-    print(_srow("    [2] India (IND)", "\033[95m    [2] India (IND)\033[0m"))
-    print(f"{bc}┗{'━' * W}┛\033[0m")
-
-    _reg_choice = (await _ask("\033[96m > Choice (1/2) [1]: \033[0m")).lower()
-    if _reg_choice.startswith("2") or "ind" in _reg_choice:
-        _region = "IND"
-        print("\033[92m [OK] Region: India (IND)\033[0m\n")
-    else:
-        _region = "BD"
-        print("\033[92m [OK] Region: Bangladesh (BD)\033[0m\n")
-
-    print(f"{bc}┏{'━' * W}┓\033[0m")
-    print(_srow("Account Create / Load:", "\033[97mAccount Create / Load:\033[0m"))
-    print(_srow("  [1] Create 4 new accounts", "\033[96m  [1] Create 4 new accounts\033[0m"))
-    print(_srow("  [0] Skip (Use folder files)", "\033[92m  [0] Skip (Use folder files)\033[0m"))
-    print(f"{bc}┗{'━' * W}┛\033[0m")
-
-    _cnt_raw = await _ask("\033[95m > Choice (1=4 Acc / 0=Skip) [0]: \033[0m")
-    if _cnt_raw == "1":
-        _gen_count = 4
-    elif _cnt_raw.isdigit() and int(_cnt_raw) > 0:
-        _gen_count = int(_cnt_raw)
-    else:
-        _gen_count = 0
-
     print(f"\n{bc}┏{'━' * W}┓\033[0m")
-    print(_srow("Guild (Clan) Join Setup:", "\033[97mGuild (Clan) Join Setup:\033[0m"))
-    print(_srow("  Enter Guild UID or 0 to skip", "\033[96m  Enter Guild UID or 0 to skip\033[0m"))
+    print(_srow("     XIRUS MODZ · INDIA SERVER (IND)", "     \033[1;38;5;51mXIRUS MODZ \033[38;5;201m· \033[1;38;5;84mINDIA SERVER (IND)\033[0m"))
+    print(f"{bc}┣{'━' * W}┫\033[0m")
+    print(_srow("  Step 1: Enter Guild (Clan) ID", "  \033[1;38;5;255mStep 1: Enter Guild (Clan) ID\033[0m"))
+    print(_srow("  (Enter 0 to skip Guild Join)", "  \033[38;5;245m(Enter 0 to skip Guild Join)\033[0m"))
     print(f"{bc}┗{'━' * W}┛\033[0m")
 
-    _clan = await _ask("\033[93m > Guild UID (0 to skip) [0]: \033[0m")
+    _clan = await _ask("\033[1;38;5;51m › Guild ID [0]: \033[0m")
     if _clan.isdigit() and _clan != "0":
         CLAN_ID, AUTO_JOIN_CLAN = _clan, True
-        print(f"\033[92m [OK] Guild ID: {_clan}\033[0m\n")
+        print(f"\033[1;38;5;84m ✓ Guild ID Set: {_clan}\033[0m\n")
     else:
         CLAN_ID, AUTO_JOIN_CLAN = "", False
-        print("\033[93m [OK] Guild Join: Skipped\033[0m\n")
+        print("\033[1;38;5;214m ✓ Guild Join: Skipped\033[0m\n")
+
+    print(f"{bc}┏{'━' * W}┓\033[0m")
+    print(_srow("  Step 2: Guest Account Mode", "  \033[1;38;5;255mStep 2: Guest Account Mode\033[0m"))
+    print(f"{bc}┣{'━' * W}┫\033[0m")
+    print(_srow("  [1] Create 4 new guest IDs", "  \033[1;38;5;51m[1] Create 4 new guest IDs\033[0m"))
+    print(_srow("  [2] Continue with old guest IDs", "  \033[1;38;5;84m[2] Continue with old guest IDs\033[0m"))
+    print(f"{bc}┗{'━' * W}┛\033[0m")
+
+    _mode_raw = await _ask("\033[1;38;5;201m › Select Option (1/2) [2]: \033[0m")
+    if _mode_raw == "1":
+        _gen_count = 4
+    else:
+        _gen_count = 0
 
     TEAM_SIZE = 4
     TEAM_BOTS = 4
@@ -5239,7 +5264,7 @@ async def main():
     if _gen_count > 0:
         _gen = 0
         try:
-            _gen = await auto_generate_accounts(_gen_count, region=_region)
+            _gen = await auto_generate_accounts(_gen_count, region="IND")
         except Exception as _ge:
             print_error(f"[GEN] Failed: {_ge}")
         if _gen < _gen_count:
@@ -5250,10 +5275,10 @@ async def main():
     else:
         _accs = load_accounts()
         if not _accs:
-            print_error("[BOOT] No accounts found in accounts.txt or accounts.json!")
+            print_error("[BOOT] No old guest IDs found in accounts.txt or accounts.json!")
             return
 
-    await asyncio.sleep(0.4)
+    await asyncio.sleep(0.3)
     _UI_DASHBOARD_ACTIVE = True
     dash_task = asyncio.create_task(_live_dashboard_loop(_region, len(_accs), CLAN_ID))
 
@@ -5262,7 +5287,7 @@ async def main():
             u = str(acc["uid"])
             gid = f"squad_{(idx // TEAM_BOTS) + 1}"
             t = asyncio.create_task(
-                account_loop_guest(u, acc["password"], region_override=_region, group_id=gid)
+                account_loop_guest(u, acc["password"], region_override="IND", group_id=gid)
             )
             bot_state.account_workers[u] = t
         await asyncio.sleep(0.15)
@@ -5295,25 +5320,25 @@ async def main():
         except Exception:
             pass
         if all_completed:
-            W = 42
-            bc = "\033[1;92m"
+            W = 46
+            bc = "\033[1;38;5;84m"
             def _crow(vis: str, col: str):
                 v = vis[:W - 1]
                 pad = max(0, W - 1 - len(v))
                 return f"{bc}┃\033[0m {col}{' ' * pad}{bc}┃\033[0m"
             print(f"\n{bc}┏{'━' * W}┓\033[0m")
-            print(_crow("         ZX · ALL COMPLETE!", "\033[1;92m         ZX · ALL COMPLETE!\033[0m"))
+            print(_crow("       XIRUS MODZ · ALL COMPLETE!", "       \033[1;38;5;51mXIRUS MODZ \033[38;5;201m· \033[1;38;5;84mALL COMPLETE!\033[0m"))
             print(f"{bc}┣{'━' * W}┫\033[0m")
-            print(_crow(f"   Match Started  :  {bot_state.matches_started}", f"   \033[97mMatch Started  :  \033[93m{bot_state.matches_started}\033[0m"))
-            print(_crow(f"   Match Complete :  {bot_state.matches_completed}", f"   \033[97mMatch Complete :  \033[95m{bot_state.matches_completed}\033[0m"))
-            print(_crow(f"   Total Glory    :  {GLORY_COUNT}", f"   \033[97mTotal Glory    :  \033[92m{GLORY_COUNT}\033[0m"))
+            print(_crow(f"   Match Started  :  {bot_state.matches_started}", f"   \033[38;5;252mMatch Started  :  \033[1;38;5;214m{bot_state.matches_started}\033[0m"))
+            print(_crow(f"   Match Complete :  {bot_state.matches_completed}", f"   \033[38;5;252mMatch Complete :  \033[1;38;5;201m{bot_state.matches_completed}\033[0m"))
+            print(_crow(f"   Total Glory    :  {GLORY_COUNT}", f"   \033[38;5;252mTotal Glory    :  \033[1;38;5;84m{GLORY_COUNT}\033[0m"))
             print(f"{bc}┗{'━' * W}┛\033[0m", flush=True)
         else:
             print_warning("Shutting down...")
             print_success("Closed.")
 
-if __name__ == bytes([_x ^ 83 for _x in [12, 12, 62, 50, 58, 61, 12, 12]]).decode('utf-8'):
+if __name__ == "__main__":
     try:
         asyncio.run(main())
     except KeyboardInterrupt:
-        print_warning(bytes([_x ^ 83 for _x in [32, 39, 60, 35, 35, 54, 55]]).decode('utf-8'))
+        print_warning("Stopped")
