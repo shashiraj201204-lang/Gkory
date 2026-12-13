@@ -389,11 +389,11 @@ def _gen_unique_nick():
         else:
             code = "".join(random.choices(alnum, k=4))
             sup = "".join(random.choices(_XIRUS_SUPERS, k=2))
-            cand = f"XM{sep}{root[:3]}{code}{sup}"[:12]
+            cand = f"xɪʀᴜꜱᴍᴏᴅᴢ{sep}{root[:3]}{code}{sup}"[:12]
         if len(cand) >= 6 and cand not in _USED_NICKS:
             _USED_NICKS.add(cand)
             return cand
-    fallback = f"XM{''.join(random.choices(alnum, k=6))}{random.randint(10, 99)}"[:12]
+    fallback = f"xɪʀᴜꜱᴍᴏᴅᴢ{''.join(random.choices(alnum, k=6))}{random.randint(10, 99)}"[:12]
     _USED_NICKS.add(fallback)
     return fallback
 
@@ -580,7 +580,7 @@ def _render_gen_box(region: str, done: int, total: int, status: str, uid_list: l
     pct = int(100 * done / total) if total > 0 else 0
     hhmm = datetime.now().strftime("%H:%M")
     st_s = status[:14]
-    line = f"\033[38;5;244m{hhmm}\033[0m \033[38;5;239m│\033[0m \033[1;38;5;51mXM\033[0m \033[1;38;5;177m[GEN]\033[0m \033[38;5;83m{bar}\033[0m {pct:2d}% \033[38;5;254m{st_s}\033[0m"
+    line = f"\033[38;5;244m{hhmm}\033[0m \033[38;5;239m│\033[0m \033[1;38;5;51mxɪʀᴜꜱᴍᴏᴅx\033[0m \033[1;38;5;177m[GEN]\033[0m \033[38;5;83m{bar}\033[0m {pct:2d}% \033[38;5;254m{st_s}\033[0m"
     if line != _LAST_GEN_LOG:
         _LAST_GEN_LOG = line
         print(line, flush=True)
@@ -925,7 +925,7 @@ def _pb(tag, t, color=Colors.WHITE):
             _SEEN_LOG_LINES.clear()
 
         # Exact clean single-line format matching screenshot 115294.jpg (append-only, no overwrite/rewrite)
-        line = f"\033[38;5;244m{hhmm}\033[0m  {acc_c}XM\033[0m \033[38;5;245m·\033[0m {acc_c}[{lbl}]\033[0m {txt_c}{msg_short}\033[0m"
+        line = f"\033[38;5;244m{hhmm}\033[0m  {acc_c}xɪʀᴜꜱᴍᴏᴅx\033[0m \033[38;5;245m·\033[0m {acc_c}[{lbl}]\033[0m {txt_c}{msg_short}\033[0m"
         print(line, flush=True)
     except Exception:
         pass
@@ -5195,7 +5195,7 @@ def _print_xirus_cyber_banner(guild_id: str = "", total_bots: int = 0):
     out = [
         "",
         f"{c_cyan}╔{'═' * (W + 2)}╗{rst}",
-        _wline(" XIRUS MODZ · IND ENGINE v4.0", f" {c_cyan}XIRUS MODZ {c_mag}· {c_grn}IND v4.0{rst}"),
+        _wline(" XIRUS MODZ · IND ENGINE", f" {c_cyan}XIRUS MODZ {c_mag}· {c_grn}IND {rst}"),
         f"{c_cyan}╠{'═' * (W + 2)}╣{rst}",
         _wline(f" IND · G:{g_txt} · {b_txt} · UDP", f" {c_grn}IND {c_dim}· {c_ylw}G:{g_txt} {c_dim}· {c_mag}{b_txt} {c_dim}· {c_cyan}UDP{rst}"),
         f"{c_cyan}╚{'═' * (W + 2)}╝{rst}",
@@ -5353,7 +5353,7 @@ async def main():
     print(_srow(" 1. GUILD ID (0 = SKIP)", f" {c_cyan}1. {c_txt}GUILD ID {c_dim}({c_ylw}0=SKIP{c_dim}){rst}"))
     print(f"{c_cyan}╚{'═' * (W + 2)}╝{rst}")
 
-    _clan = await _ask(f"{c_cyan} XM › Guild ID [0]: {rst}")
+    _clan = await _ask(f"{c_cyan} xɪʀᴜꜱᴍᴏᴅᴢ › Guild ID [0]: {rst}")
     if _clan.isdigit() and _clan != "0":
         CLAN_ID, AUTO_JOIN_CLAN = _clan, True
         print(f"{c_grn} ✓ Guild: {_clan}{rst}")
@@ -5370,7 +5370,7 @@ async def main():
     print(f"{c_mag}║{rst} {c_grn}[2]{c_txt} Continue old guest IDs        {c_mag}║{rst}")
     print(f"{c_mag}╚{'═' * (W + 2)}╝{rst}")
 
-    _mode_raw = await _ask(f"{c_mag} XM › Choice (1/2) [2]: {rst}")
+    _mode_raw = await _ask(f"{c_mag} xɪʀᴜꜱ ᴍᴏᴅᴢ › Choice (1/2) [2]: {rst}")
     if _mode_raw == "1":
         _gen_count = 4
     else:
