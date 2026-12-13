@@ -5171,7 +5171,6 @@ def _print_xirus_cyber_banner(guild_id: str = "", total_bots: int = 0):
     c_grn = "\033[1;38;5;83m"
     c_ylw = "\033[1;38;5;214m"
     c_dim = "\033[38;5;244m"
-    c_txt = "\033[38;5;254m"
     rst = "\033[0m"
 
     def _wline(vis: str, styled: str):
@@ -5179,27 +5178,16 @@ def _print_xirus_cyber_banner(guild_id: str = "", total_bots: int = 0):
         pad = max(0, W - len(v))
         return f"{c_cyan}║{rst} {styled}{' ' * pad} {c_cyan}║{rst}"
 
-    # Compact 3-line block banner that fits inside W=38 without clipping
-    mini_art = [
-        ("██╗  ██╗██╗██████╗ ██╗   ██╗███████╗", f"{c_cyan}██╗  ██╗██╗██████╗ ██╗   ██╗███████╗{rst}"),
-        ("╚██╗██╔╝██║██╔══██╗██║   ██║╚════██║", f"{c_mag}╚██╗██╔╝██║██╔══██╗██║   ██║╚════██║{rst}"),
-        ("██╔╝ ██╗██║██║  ██║╚██████╔╝███████║", f"{c_cyan}██╔╝ ██╗██║██║  ██║╚██████╔╝███████║{rst}"),
-    ]
-
     g_txt = (guild_id if guild_id else "OFF")[:8]
     b_txt = f"{total_bots}B" if total_bots > 0 else "IND"
 
     out = [
         f"\n{c_cyan}╔{'═' * (W + 2)}╗{rst}",
         _wline("  XIRUS MODZ · IND ENGINE v4.0", f"  {c_cyan}XIRUS MODZ {c_mag}· {c_grn}IND ENGINE v4.0{rst}"),
+        f"{c_cyan}╠{'═' * (W + 2)}╣{rst}",
+        _wline(f" IND · G:{g_txt} · {b_txt} · UDP-SYNC", f" {c_grn}IND {c_dim}· {c_ylw}G:{g_txt} {c_dim}· {c_mag}{b_txt} {c_dim}· {c_cyan}UDP-SYNC{rst}"),
+        f"{c_cyan}╚{'═' * (W + 2)}╝{rst}",
     ]
-    for vis_l, col_l in mini_art:
-        out.append(_wline(f" {vis_l}", f" {col_l}"))
-    out.append(f"{c_cyan}╠{'═' * (W + 2)}╣{rst}")
-    info_v = f" IND · G:{g_txt} · {b_txt} · UDP-SYNC"
-    info_c = f" {c_grn}IND {c_dim}· {c_ylw}G:{g_txt} {c_dim}· {c_mag}{b_txt} {c_dim}· {c_cyan}UDP-SYNC{rst}"
-    out.append(_wline(info_v, info_c))
-    out.append(f"{c_cyan}╚{'═' * (W + 2)}╝{rst}")
     print("\n".join(out), flush=True)
 
 
