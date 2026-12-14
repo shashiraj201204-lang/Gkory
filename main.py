@@ -389,7 +389,7 @@ def _gen_unique_nick():
         else:
             code = "".join(random.choices(alnum, k=4))
             sup = "".join(random.choices(_XIRUS_SUPERS, k=2))
-            cand = f"xɪʀᴜꜱᴍᴏᴅᴢ{sep}{root[:3]}{code}{sup}"[:12]
+            cand = f"xɪʀᴜꜱ{sep}{root[:3]}{code}{sup}"[:12]
         if len(cand) >= 6 and cand not in _USED_NICKS:
             _USED_NICKS.add(cand)
             return cand
