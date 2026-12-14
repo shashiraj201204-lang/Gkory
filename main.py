@@ -372,7 +372,7 @@ def _gen_unique_nick():
         root = random.choice(_XIRUS_NICK_ROOTS)
         sep = random.choice(_XIRUS_NICK_SEPS)
         if style == 0:
-            base = f"xɪʀᴜꜱ{sep}{root}" if root != "XIRUS" else f"xɪʀᴜꜱ{sep}ᴍᴏᴅᴢ"
+            base = f"XɪʀᴜꜱMᴏᴅᴢ{sep}{root}" if root != "XIRUS" else f"xɪʀᴜꜱ{sep}ᴍᴏᴅᴢ"
             rem = max(1, 12 - len(base))
             tail = "".join(random.choices(_XIRUS_SUPERS, k=min(rem, random.randint(2, 4))))
             cand = (base + tail)[:12]
@@ -393,7 +393,7 @@ def _gen_unique_nick():
         if len(cand) >= 6 and cand not in _USED_NICKS:
             _USED_NICKS.add(cand)
             return cand
-    fallback = f"xɪʀᴜꜱᴍᴏᴅᴢ{''.join(random.choices(alnum, k=6))}{random.randint(10, 99)}"[:12]
+    fallback = f"XɪʀᴜꜱMᴏᴅᴢ{''.join(random.choices(alnum, k=6))}{random.randint(10, 99)}"[:12]
     _USED_NICKS.add(fallback)
     return fallback
 
