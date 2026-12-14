@@ -1021,8 +1021,6 @@ _LAST_LOG_FP = ""
 _LAST_LOG_TS = 0.0
 
 def _pb(tag, t, color=Colors.WHITE):
-    if _UI_DASHBOARD_ACTIVE:
-        return
     global _LAST_LOG_FP, _LAST_LOG_TS
     try:
         if not isinstance(bot_state, _StubState):
@@ -5452,6 +5450,120 @@ async def _live_dashboard_loop(region: str, total_bots: int, clan_id: str):
         raise
 
 
+
+XIRUS_ACC_API_URL = "https://xirusacc.onrender.com/acc?count=4"
+
+def _parse_api_accounts_payload(raw_text: str) -> List[Dict[str, str]]:
+    parsed: List[Dict[str, str]] = []
+    seen = set()
+
+    def _add_pair(u_val, p_val):
+        u_s = str(u_val or "").strip()
+        p_s = str(p_val or "").strip()
+        if u_s and p_s and u_s not in seen:
+            seen.add(u_s)
+            parsed.append({"uid": u_s, "password": p_s})
+
+    txt = (raw_text or "").strip()
+    if not txt:
+        return parsed
+
+    # 1. Try JSON payload first
+    try:
+        obj = json.loads(txt)
+        items = None
+        if isinstance(obj, list):
+            items = obj
+        elif isinstance(obj, dict):
+            for key in ("accounts", "data", "ids", "items", "result"):
+                if isinstance(obj.get(key), list):
+                    items = obj[key]
+                    break
+            if items is None and ("uid" in obj or "id" in obj):
+                items = [obj]
+        if isinstance(items, list):
+            for it in items:
+                if isinstance(it, dict):
+                    u = it.get("uid") or it.get("id") or it.get("account_id") or it.get("user")
+                    p = it.get("password") or it.get("pass") or it.get("pwd")
+                    _add_pair(u, p)
+                elif isinstance(it, str):
+                    for sep in (":", "|", ","):
+                        if sep in it:
+                            a, b = it.split(sep, 1)
+                            _add_pair(a, b)
+                            break
+                    else:
+                        parts = it.split()
+                        if len(parts) >= 2:
+                            _add_pair(parts[0], parts[1])
+            if parsed:
+                return parsed[:4]
+    except Exception:
+        pass
+
+    # 2. Fallback to line-by-line text format (uid:password / uid|password / uid,password / uid password)
+    for raw_line in txt.splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#"):
+            continue
+        matched = False
+        for sep in (":", "|", ","):
+            if sep in line:
+                a, b = line.split(sep, 1)
+                _add_pair(a, b)
+                matched = True
+                break
+        if not matched:
+            parts = line.split()
+            if len(parts) >= 2:
+                _add_pair(parts[0], parts[1])
+        if len(parsed) >= 4:
+            break
+
+    return parsed[:4]
+
+
+async def fetch_4_accounts_from_api(url: str = XIRUS_ACC_API_URL) -> List[Dict[str, str]]:
+    loop = asyncio.get_running_loop()
+
+    def _sync_fetch():
+        last_err = None
+        for attempt in range(1, 5):
+            try:
+                r = requests.get(url, timeout=25, verify=False)
+                if r.status_code == 200:
+                    accs = _parse_api_accounts_payload(r.text)
+                    if len(accs) >= 4:
+                        return accs[:4]
+                    if accs:
+                        last_err = f"Only {len(accs)} IDs returned"
+                else:
+                    last_err = f"HTTP {r.status_code}"
+            except Exception as exc:
+                last_err = str(exc)
+            time.sleep(1.5)
+        raise RuntimeError(last_err or "Failed to fetch 4 accounts")
+
+    accs = await loop.run_in_executor(None, _sync_fetch)
+
+    # Save the 4 fetched IDs cleanly to accounts.json and accounts.txt
+    with _GEN_SAVE_LOCK:
+        try:
+            with open(ACCOUNTS_FILE, "w", encoding="utf-8") as f:
+                json.dump(accs, f, indent=2)
+        except Exception:
+            pass
+        try:
+            with open(ACCOUNTS_TXT_FILE, "w", encoding="utf-8") as f:
+                for a in accs:
+                    f.write(f"{a['uid']}:{a['password']}\n")
+        except Exception:
+            pass
+
+    return accs
+
+
 async def main():
     global TEAM_SIZE, TEAM_BOTS, USER_GAME_UID, CLAN_ID, AUTO_JOIN_CLAN, _UI_DASHBOARD_ACTIVE
     bot_state.started_at = time.time()
@@ -5492,51 +5604,34 @@ async def main():
         print(f"{c_ylw} ◈ Guild: Skipped{rst}")
         print("")
 
-    print(f"{c_mag}╔{'═' * (W + 2)}╗{rst}")
-    print(f"{c_mag}║{rst} {c_mag}2. GUEST MODE{c_txt}                   {c_mag}║{rst}")
-    print(f"{c_mag}╠{'═' * (W + 2)}╣{rst}")
-    print(f"{c_mag}║{rst} {c_cyan}[1]{c_txt} Create 4 new guest IDs      {c_mag}║{rst}")
-    print(f"{c_mag}║{rst} {c_grn}[2]{c_txt} Continue old guest IDs        {c_mag}║{rst}")
-    print(f"{c_mag}╚{'═' * (W + 2)}╝{rst}")
-
-    _mode_raw = await _ask(f"{c_mag} xɪʀᴜꜱ ᴍᴏᴅᴢ › Choice (1/2) [2]: {rst}")
-    if _mode_raw == "1":
-        _gen_count = 4
-    else:
-        _gen_count = 0
-
     TEAM_SIZE = 4
     TEAM_BOTS = 4
     USER_GAME_UID = ""
 
-    _accs = []
-    if _gen_count > 0:
-        _gen = 0
-        try:
-            _gen = await auto_generate_accounts(_gen_count, region="IND")
-        except Exception as _ge:
-            print_error(f"[GEN] Failed: {_ge}")
-        if _gen < _gen_count:
-            print_error(f"[GEN] Only {_gen}/{_gen_count} created.")
-            return
-        _all = load_accounts()
-        _accs = _all[-_gen:] if len(_all) >= _gen else _all
-    else:
-        _accs = load_accounts()
-        if not _accs:
-            print_error("[BOOT] No old guest IDs found.")
-            return
+    print(f"{c_mag} ◈ Fetching 4 IDs...{rst}", flush=True)
+    try:
+        _accs = await fetch_4_accounts_from_api(XIRUS_ACC_API_URL)
+    except Exception as _fe:
+        print_error(f"[API] Fetch failed: {_fe}")
+        return
 
-    await asyncio.sleep(0.3)
+    if len(_accs) < 4:
+        print_error(f"[API] Only {len(_accs)}/4 IDs received.")
+        return
+
+    print(f"{c_grn} ✓ Loaded {len(_accs)}/4 IDs{rst}", flush=True)
+    print("")
+
+    await asyncio.sleep(0.2)
     _UI_DASHBOARD_ACTIVE = True
     dash_task = asyncio.create_task(_live_dashboard_loop(_region, len(_accs), CLAN_ID))
 
-    for idx, acc in enumerate(_accs):
+    for idx, acc in enumerate(_accs[:4]):
         if acc.get("uid") and acc.get("password"):
             u = str(acc["uid"])
             gid = f"squad_{(idx // TEAM_BOTS) + 1}"
             t = asyncio.create_task(
-                account_loop_guest(u, acc["password"], region_override="IND", group_id=gid)
+                account_loop_guest(u, acc["password"], region_override="IND", clan_override=CLAN_ID if AUTO_JOIN_CLAN else None, group_id=gid)
             )
             bot_state.account_workers[u] = t
         await asyncio.sleep(0.15)
